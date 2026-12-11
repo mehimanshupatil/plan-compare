@@ -4,13 +4,13 @@ import { Check, Trophy } from "@phosphor-icons/react";
 import { useState } from "react";
 import { CompareDialog, OPERATOR_STYLE, PLANS, type Plan, isAddon, perDay, rupee, useCompare } from "./shared";
 
-const COLS = [
+export const COLS = [
   { label: "1 month", sub: "28–30 days", test: (d: number) => d >= 28 && d <= 31 },
   { label: "2 months", sub: "54–60 days", test: (d: number) => d >= 54 && d <= 60 },
   { label: "3 months", sub: "70–90 days", test: (d: number) => d >= 70 && d <= 90 },
   { label: "1 year", sub: "300+ days", test: (d: number) => d >= 300 },
 ];
-const ROWS: { label: string; test: (p: Plan) => boolean }[] = [
+export const ROWS: { label: string; test: (p: Plan) => boolean }[] = [
   { label: "Calls only / low data", test: (p) => !p.dataPerDayGB },
   { label: "1 GB/day", test: (p) => p.dataPerDayGB === 1 },
   { label: "1.5 GB/day", test: (p) => p.dataPerDayGB === 1.5 },
@@ -19,9 +19,9 @@ const ROWS: { label: string; test: (p: Plan) => boolean }[] = [
   { label: "3 GB/day +", test: (p) => (p.dataPerDayGB ?? 0) >= 3 },
 ];
 const OPS: Plan["operator"][] = ["Jio", "Airtel", "Vi", "BSNL"];
-const base = PLANS.filter((p) => p.validityDays && !isAddon(p) && /unlimited|popular|trai|truly|value|entertain|annual|youth|plan voucher/i.test(p.category));
+export const base = PLANS.filter((p) => p.validityDays && !isAddon(p) && /unlimited|popular|trai|truly|value|entertain|annual|youth|plan voucher/i.test(p.category));
 
-function cheapestPerOp(plans: Plan[]) {
+export function cheapestPerOp(plans: Plan[]) {
   return OPS.map((op) => plans.filter((p) => p.operator === op).sort((a, b) => a.price - b.price)[0]).filter(Boolean) as Plan[];
 }
 

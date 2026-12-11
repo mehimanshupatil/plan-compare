@@ -1,14 +1,16 @@
-// PROTOTYPE: three plan-list layouts on one route, switched with ?variant=A|B|C. Throwaway.
+// PROTOTYPE: three plan-list layouts on one route, switched with ?variant=A|B|C|D. Throwaway.
 import { useState } from "react";
 import { PrototypeSwitcher } from "./PrototypeSwitcher";
 import { VariantA } from "./VariantA";
 import { VariantB } from "./VariantB";
 import { VariantC } from "./VariantC";
+import { VariantD } from "./VariantD";
 
 const VARIANTS = [
   { key: "A", name: "Spreadsheet", C: VariantA },
   { key: "B", name: "Shop cards", C: VariantB },
   { key: "C", name: "Data × validity matrix", C: VariantC },
+  { key: "D", name: "Best picks + All plans (B+C)", C: VariantD },
 ];
 
 export default function PlansPrototype() {

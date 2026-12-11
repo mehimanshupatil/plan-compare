@@ -3,7 +3,7 @@ import { ArrowsLeftRight, ChatText, Check, Lightning, Phone, Plus, Sparkle } fro
 import { useMemo, useState } from "react";
 import { CompareDialog, OPERATOR_STYLE, PLANS, type Plan, type SortKey, SORTS, isAddon, perDay, perGB, rupee, sortPlans, useCompare } from "./shared";
 
-const PRESETS: { key: string; label: string; test: (p: Plan) => boolean; sort?: SortKey }[] = [
+export const PRESETS: { key: string; label: string; test: (p: Plan) => boolean; sort?: SortKey }[] = [
   { key: "all", label: "All plans", test: (p) => !isAddon(p) },
   { key: "month", label: "Monthly, cheapest", test: (p) => !!p.validityDays && p.validityDays >= 28 && p.validityDays <= 31, sort: "price" },
   { key: "2gb", label: "2 GB+/day", test: (p) => (p.dataPerDayGB ?? 0) >= 2 },
