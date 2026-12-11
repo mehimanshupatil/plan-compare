@@ -191,7 +191,10 @@ async function runProbe(probe: Probe): Promise<Result> {
     result.ok = planCount > 0;
     for (const [name, content] of Object.entries(extraFiles ?? {})) writeFileSync(`${OUT_DIR}/${name}`, content);
   } catch (error) {
-    result.error = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    // fetch() hides the network reason (reset, timeout, DNS, TLS) in error.cause
+    const cause = error instanceof Error ? (error.cause as { code?: string; message?: string } | undefined) : undefined;
+    const base = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    result.error = cause ? `${base} (cause: ${cause.code ?? ""} ${cause.message ?? ""})`.trim() : base;
   }
   result.durationMs ||= Math.round(performance.now() - started);
   return result;
