@@ -1,0 +1,2075 @@
+[
+ {
+  "id": "jio-1019968",
+  "operator": "Jio",
+  "price": 448,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "1000",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1019967",
+  "operator": "Jio",
+  "price": 1748,
+  "validityDays": 336,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "3600",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1019025",
+  "operator": "Jio",
+  "price": 319,
+  "validityDays": 30,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 45.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1031759",
+  "operator": "Jio",
+  "price": 339,
+  "validityDays": 30,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 45.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1019050",
+  "operator": "Jio",
+  "price": 355,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 25.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1019117",
+  "operator": "Jio",
+  "price": 365,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1033704",
+  "operator": "Jio",
+  "price": 197,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "300",
+  "ott": [],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1033703",
+  "operator": "Jio",
+  "price": 196,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "300",
+  "ott": [],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1033702",
+  "operator": "Jio",
+  "price": 177,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "300",
+  "ott": [],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1033705",
+  "operator": "Jio",
+  "price": 147,
+  "validityDays": 22,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "300",
+  "ott": [],
+  "category": "TRAI Mandated Packs"
+ },
+ {
+  "id": "jio-1033744",
+  "operator": "Jio",
+  "price": 399,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioGames Mobile",
+   "FanCode",
+   "JioHotstar",
+   "Justdial Lite",
+   "Hyperlocal coupons",
+   "Digital Diary",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1032484",
+  "operator": "Jio",
+  "price": 200,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 30.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "YouTube Premium",
+   "Prime Video Mobile",
+   "JioHotstar",
+   "Sony LIV",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanccha Lannka",
+   "ETVWin",
+   "Chaupal",
+   "Hoichoi",
+   "FanCode",
+   "Times Play",
+   "Tarang Plus",
+   "JioTV"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1018982",
+  "operator": "Jio",
+  "price": 349,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1033485",
+  "operator": "Jio",
+  "price": 3599,
+  "validityDays": 365,
+  "dataPerDayGB": 2.5,
+  "totalDataGB": 912.5,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1033745",
+  "operator": "Jio",
+  "price": 3999,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "FanCode",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019033",
+  "operator": "Jio",
+  "price": 899,
+  "validityDays": 90,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 180.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1032479",
+  "operator": "Jio",
+  "price": 55,
+  "validityDays": 3,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioStar",
+   "Sony Entertainment",
+   "Sun TV Network",
+   "Warner Bros. Discovery",
+   "ETV"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1032099",
+  "operator": "Jio",
+  "price": 111,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 5.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1032084",
+  "operator": "Jio",
+  "price": 500,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "YouTube Premium",
+   "Prime Video Mobile",
+   "JioHotstar",
+   "Sony LIV",
+   "JioGames Mobile",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanchha Lannka",
+   "ETVWin",
+   "Chaupal",
+   "Hoichoi",
+   "FanCode",
+   "Times Play",
+   "Tarang Plus",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019090",
+  "operator": "Jio",
+  "price": 999,
+  "validityDays": 98,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 196.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1031292",
+  "operator": "Jio",
+  "price": 450,
+  "validityDays": 36,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 72.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioCloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1031991",
+  "operator": "Jio",
+  "price": 149,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 10.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioHotstar"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1033746",
+  "operator": "Jio",
+  "price": 50,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019038",
+  "operator": "Jio",
+  "price": 1299,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "Netflix(Mobile)",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019133",
+  "operator": "Jio",
+  "price": 1049,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Sony LIV",
+   "ZEE 5",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019039",
+  "operator": "Jio",
+  "price": 1029,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Amazon Prime Lite",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019040",
+  "operator": "Jio",
+  "price": 1028,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "Swiggy",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1020256",
+  "operator": "Jio",
+  "price": 949,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioHotstar",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019027",
+  "operator": "Jio",
+  "price": 859,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019031",
+  "operator": "Jio",
+  "price": 749,
+  "validityDays": 72,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 144.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019030",
+  "operator": "Jio",
+  "price": 719,
+  "validityDays": 70,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 140.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019002",
+  "operator": "Jio",
+  "price": 629,
+  "validityDays": 56,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 112.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1032163",
+  "operator": "Jio",
+  "price": 459,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioGames Mobile",
+   "FanCode",
+   "Snapchat+",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019972",
+  "operator": "Jio",
+  "price": 445,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Sony LIV",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanccha Lannka",
+   "ETV Win",
+   "Chaupal",
+   "Hoichoi",
+   "FanCode",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1033738",
+  "operator": "Jio",
+  "price": 10000,
+  "validityDays": 1095,
+  "dataPerDayGB": 2.5,
+  "totalDataGB": 2737.5,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019769",
+  "operator": "Jio",
+  "price": 2025,
+  "validityDays": 200,
+  "dataPerDayGB": 2.5,
+  "totalDataGB": 500.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019017",
+  "operator": "Jio",
+  "price": 889,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": 126.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioSaavn Pro",
+   "JioTv",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019036",
+  "operator": "Jio",
+  "price": 666,
+  "validityDays": 70,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 105.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019001",
+  "operator": "Jio",
+  "price": 579,
+  "validityDays": 56,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 84.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019114",
+  "operator": "Jio",
+  "price": 329,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 42.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioSaavn Pro",
+   "JioTv",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1018966",
+  "operator": "Jio",
+  "price": 299,
+  "validityDays": 28,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 42.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1018968",
+  "operator": "Jio",
+  "price": 239,
+  "validityDays": 22,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 33.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019035",
+  "operator": "Jio",
+  "price": 1799,
+  "validityDays": 84,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 252.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "Netflix(Basic)",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019005",
+  "operator": "Jio",
+  "price": 1199,
+  "validityDays": 84,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 252.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1019004",
+  "operator": "Jio",
+  "price": 449,
+  "validityDays": 28,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 84.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Popular Plans"
+ },
+ {
+  "id": "jio-1030385",
+  "operator": "Jio",
+  "price": 545,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "JioGames Cloud",
+   "FanCode",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Youth & Gaming"
+ },
+ {
+  "id": "jio-1030383",
+  "operator": "Jio",
+  "price": 495,
+  "validityDays": 28,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 42.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/day",
+  "ott": [
+   "JioGames Cloud",
+   "FanCode",
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Youth & Gaming"
+ },
+ {
+  "id": "jio-1031180",
+  "operator": "Jio",
+  "price": 48,
+  "validityDays": 3,
+  "dataPerDayGB": null,
+  "totalDataGB": 0.009765625,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioGames Cloud"
+  ],
+  "category": "Youth & Gaming"
+ },
+ {
+  "id": "jio-1030630",
+  "operator": "Jio",
+  "price": 298,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 3.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioGames Cloud"
+  ],
+  "category": "Youth & Gaming"
+ },
+ {
+  "id": "jio-1031181",
+  "operator": "Jio",
+  "price": 98,
+  "validityDays": 7,
+  "dataPerDayGB": null,
+  "totalDataGB": 0.009765625,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioGames Cloud"
+  ],
+  "category": "Youth & Gaming"
+ },
+ {
+  "id": "jio-1033748",
+  "operator": "Jio",
+  "price": 25,
+  "validityDays": 2,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Unlimited 5G upgrade"
+ },
+ {
+  "id": "jio-1033709",
+  "operator": "Jio",
+  "price": 15,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Unlimited 5G upgrade"
+ },
+ {
+  "id": "jio-1019111",
+  "operator": "Jio",
+  "price": 51,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Unlimited 5G upgrade"
+ },
+ {
+  "id": "jio-1019112",
+  "operator": "Jio",
+  "price": 101,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Unlimited 5G upgrade"
+ },
+ {
+  "id": "jio-1019113",
+  "operator": "Jio",
+  "price": 151,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Unlimited 5G upgrade"
+ },
+ {
+  "id": "jio-1033072",
+  "operator": "Jio",
+  "price": 550,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": 90.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "YouTube Premium",
+   "Amazon Prime Lite",
+   "JioHotstar",
+   "Sony LIV",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanccha Lannka",
+   "ETV Win",
+   "Chaupal",
+   "Hoichoi",
+   "FanCode",
+   "Times Play",
+   "Tarang Plus",
+   "JioTV"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1033555",
+  "operator": "Jio",
+  "price": 1000,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "Canva",
+   "Jio Shield"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1033050",
+  "operator": "Jio",
+  "price": 2000,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": 365.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "YouTube Premium",
+   "Amazon Prime Lite",
+   "JioHotstar",
+   "Sony LIV",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanccha Lannka",
+   "ETV Win",
+   "Chaupal",
+   "Hoichoi",
+   "FanCode",
+   "Times Play",
+   "Tarang Plus",
+   "JioTV"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1019047",
+  "operator": "Jio",
+  "price": 175,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 10.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "Sony LIV",
+   "ZEE 5",
+   "Lionsgate Play",
+   "Discovery+",
+   "Sun NXT",
+   "Kanccha Lannka",
+   "ETV Win",
+   "Chaupal",
+   "Hoichoi",
+   "JioTV"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1031992",
+  "operator": "Jio",
+  "price": 195,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 15.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioHotstar"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1031990",
+  "operator": "Jio",
+  "price": 100,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 6.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioHotstar"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1031989",
+  "operator": "Jio",
+  "price": 79,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 3.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "JioHotstar"
+  ],
+  "category": "Entertainment Plans"
+ },
+ {
+  "id": "jio-1031051",
+  "operator": "Jio",
+  "price": 77,
+  "validityDays": 5,
+  "dataPerDayGB": null,
+  "totalDataGB": 3.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "Sony LIV"
+  ],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1031341",
+  "operator": "Jio",
+  "price": 103,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 5.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019974",
+  "operator": "Jio",
+  "price": 69,
+  "validityDays": 7,
+  "dataPerDayGB": null,
+  "totalDataGB": 6.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1017901",
+  "operator": "Jio",
+  "price": 49,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": 25.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1031036",
+  "operator": "Jio",
+  "price": 39,
+  "validityDays": 3,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 9.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019864",
+  "operator": "Jio",
+  "price": 29,
+  "validityDays": 2,
+  "dataPerDayGB": null,
+  "totalDataGB": 2.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019863",
+  "operator": "Jio",
+  "price": 19,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": 1.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019501",
+  "operator": "Jio",
+  "price": 11,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": 10.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019975",
+  "operator": "Jio",
+  "price": 139,
+  "validityDays": 7,
+  "dataPerDayGB": null,
+  "totalDataGB": 12.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019041",
+  "operator": "Jio",
+  "price": 219,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 30.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019042",
+  "operator": "Jio",
+  "price": 289,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 40.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1019043",
+  "operator": "Jio",
+  "price": 359,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 50.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data Packs"
+ },
+ {
+  "id": "jio-1033747",
+  "operator": "Jio",
+  "price": 60,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Top-up Voucher"
+ },
+ {
+  "id": "jio-1007161",
+  "operator": "Jio",
+  "price": 20,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Top-up Voucher"
+ },
+ {
+  "id": "jio-1007160",
+  "operator": "Jio",
+  "price": 10,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Top-up Voucher"
+ },
+ {
+  "id": "jio-1019016",
+  "operator": "Jio",
+  "price": 799,
+  "validityDays": 84,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 126.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Value"
+ },
+ {
+  "id": "jio-1019018",
+  "operator": "Jio",
+  "price": 189,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 2.0,
+  "unlimited5G": false,
+  "calls": "Unlimited",
+  "sms": "300",
+  "ott": [
+   "JioTV",
+   "JioAICloud"
+  ],
+  "category": "Value"
+ },
+ {
+  "id": "jio-1031655",
+  "operator": "Jio",
+  "price": 396,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Value"
+ },
+ {
+  "id": "jio-1031654",
+  "operator": "Jio",
+  "price": 196,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Value"
+ },
+ {
+  "id": "jio-1033208",
+  "operator": "Jio",
+  "price": 300,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Value"
+ },
+ {
+  "id": "airtel-429-TRAI",
+  "operator": "Airtel",
+  "price": 429,
+  "validityDays": 30,
+  "dataPerDayGB": 2.5,
+  "totalDataGB": 75.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "100/Day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-355-TRAI",
+  "operator": "Airtel",
+  "price": 355,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 25.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-1849-TRAI",
+  "operator": "Airtel",
+  "price": 1849,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "3600",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-609-TRAI",
+  "operator": "Airtel",
+  "price": 609,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 60.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-589-TRAI",
+  "operator": "Airtel",
+  "price": 589,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 50.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-469-TRAI",
+  "operator": "Airtel",
+  "price": 469,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "900",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-185-TRAI",
+  "operator": "Airtel",
+  "price": 185,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-203-TRAI",
+  "operator": "Airtel",
+  "price": 203,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-206-TRAI",
+  "operator": "Airtel",
+  "price": 206,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Hellotunes Silver"
+  ],
+  "category": "TRAI Mandated packs"
+ },
+ {
+  "id": "airtel-3599-Trul",
+  "operator": "Airtel",
+  "price": 3599,
+  "validityDays": 365,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 730.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "100SMS/day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-3999-Trul",
+  "operator": "Airtel",
+  "price": 3999,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Unlimited 5G 4G 1099 4099",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-1199-Trul",
+  "operator": "Airtel",
+  "price": 1199,
+  "validityDays": 84,
+  "dataPerDayGB": 2.5,
+  "totalDataGB": 210.0,
+  "unlimited5G": true,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100 per day",
+  "ott": [
+   "Prime Lite 84",
+   "Sonyliv Prime 84D",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-979-Trul",
+  "operator": "Airtel",
+  "price": 979,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100/Day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-838-Trul",
+  "operator": "Airtel",
+  "price": 838,
+  "validityDays": 56,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "100/Day",
+  "ott": [
+   "Prime Lite 56",
+   "Sonyliv Prime 56D",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-449-Trul",
+  "operator": "Airtel",
+  "price": 449,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Unlimited 5G 4G 499",
+   "Adobe Express Premium",
+   "Sonyliv Prime 28D",
+   "Apple Music Prepaid V2",
+   "Google One Prepaid 001",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-379-Trul",
+  "operator": "Airtel",
+  "price": 379,
+  "validityDays": 30,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 60.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Google One Prepaid 002",
+   "Apple Music Prepaid V2",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-349-Trul",
+  "operator": "Airtel",
+  "price": 349,
+  "validityDays": 28,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 42.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-299-Trul",
+  "operator": "Airtel",
+  "price": 299,
+  "validityDays": 28,
+  "dataPerDayGB": 1.0,
+  "totalDataGB": 28.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100 SMS/Day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-199-Trul",
+  "operator": "Airtel",
+  "price": 199,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 2.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-219-Trul",
+  "operator": "Airtel",
+  "price": 219,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 3.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "300",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-2249-Trul",
+  "operator": "Airtel",
+  "price": 2249,
+  "validityDays": 365,
+  "dataPerDayGB": null,
+  "totalDataGB": 30.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "3600",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-1798-Trul",
+  "operator": "Airtel",
+  "price": 1798,
+  "validityDays": 84,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 252.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100/Day",
+  "ott": [
+   "Netflix Prepaid Basic",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-1729-Trul",
+  "operator": "Airtel",
+  "price": 1729,
+  "validityDays": 84,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 168.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Svod Netflix Basic 84 Prepaid",
+   "Svod Hotstar 84 Prepaid",
+   "Svod Zee 84 Prepaid",
+   "Svod Xstream Premium 84 Prepaid All In",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-1099-Trul",
+  "operator": "Airtel",
+  "price": 1099,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": true,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Unlimited 5G 4G 1099 4099",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-899-Trul",
+  "operator": "Airtel",
+  "price": 899,
+  "validityDays": 84,
+  "dataPerDayGB": 1.5,
+  "totalDataGB": 126.0,
+  "unlimited5G": true,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100 per day",
+  "ott": [
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-598-Trul",
+  "operator": "Airtel",
+  "price": 598,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": true,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100 SMS/day",
+  "ott": [
+   "Svod Netflix Basic 28 Prepaid",
+   "Svod Hotstar 28 Prepaid",
+   "Svod Zee 28 Prepaid",
+   "Svod Xstream Premium 28 Prepaid All In",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-548-Trul",
+  "operator": "Airtel",
+  "price": 548,
+  "validityDays": 84,
+  "dataPerDayGB": null,
+  "totalDataGB": 7.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local STD & Roaming",
+  "sms": "900",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-489-Trul",
+  "operator": "Airtel",
+  "price": 489,
+  "validityDays": 77,
+  "dataPerDayGB": null,
+  "totalDataGB": 6.0,
+  "unlimited5G": false,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "600",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver",
+   "Xstream Play Free"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-399-Trul",
+  "operator": "Airtel",
+  "price": 399,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": "Unlimited Local, STD & Roaming",
+  "sms": "100/day",
+  "ott": [
+   "Unlimited 5G 4G 399",
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-348-Trul",
+  "operator": "Airtel",
+  "price": 348,
+  "validityDays": 28,
+  "dataPerDayGB": 2.0,
+  "totalDataGB": 56.0,
+  "unlimited5G": false,
+  "calls": "Unlimited local, STD & Roaming",
+  "sms": "100/Day",
+  "ott": [
+   "Adobe Express Premium",
+   "Hellotunes Silver"
+  ],
+  "category": "Truly Unlimited"
+ },
+ {
+  "id": "airtel-200-Data",
+  "operator": "Airtel",
+  "price": 200,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": 30.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "You Tube Rc200",
+   "Prime Video Rc200 New",
+   "Jiohotstar Month Rc200",
+   "Zee5 Rc200",
+   "Sonyliv Prime Rc200",
+   "Apple Music Prepaid V2"
+  ],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-279-Data",
+  "operator": "Airtel",
+  "price": 279,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 30.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "Netflix Basic",
+   "Jiohotstar Super",
+   "Zee5 Premium",
+   "Sonyliv Prime"
+  ],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-39-Data",
+  "operator": "Airtel",
+  "price": 39,
+  "validityDays": 3,
+  "dataPerDayGB": 3.0,
+  "totalDataGB": 9.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-33-Data",
+  "operator": "Airtel",
+  "price": 33,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": 2.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-49-Data",
+  "operator": "Airtel",
+  "price": 49,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-100-Data",
+  "operator": "Airtel",
+  "price": 100,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 6.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [
+   "Sonyliv Prime 30D"
+  ],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-161-Data",
+  "operator": "Airtel",
+  "price": 161,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 12.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-361-Data",
+  "operator": "Airtel",
+  "price": 361,
+  "validityDays": 30,
+  "dataPerDayGB": null,
+  "totalDataGB": 50.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-99-Data",
+  "operator": "Airtel",
+  "price": 99,
+  "validityDays": 2,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-26-Data",
+  "operator": "Airtel",
+  "price": 26,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": 1.5,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-22-Data",
+  "operator": "Airtel",
+  "price": 22,
+  "validityDays": 1,
+  "dataPerDayGB": null,
+  "totalDataGB": 1.0,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-77-Data",
+  "operator": "Airtel",
+  "price": 77,
+  "validityDays": 7,
+  "dataPerDayGB": null,
+  "totalDataGB": 5.0,
+  "unlimited5G": true,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Data"
+ },
+ {
+  "id": "airtel-5000-Talk",
+  "operator": "Airtel",
+  "price": 5000,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Talktime (top up voucher)"
+ },
+ {
+  "id": "airtel-1000-Talk",
+  "operator": "Airtel",
+  "price": 1000,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Talktime (top up voucher)"
+ },
+ {
+  "id": "airtel-500-Talk",
+  "operator": "Airtel",
+  "price": 500,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Talktime (top up voucher)"
+ },
+ {
+  "id": "airtel-120-Talk",
+  "operator": "Airtel",
+  "price": 120,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Talktime (top up voucher)"
+ },
+ {
+  "id": "airtel-10-Talk",
+  "operator": "Airtel",
+  "price": 10,
+  "validityDays": null,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Talktime (top up voucher)"
+ },
+ {
+  "id": "airtel-18-Othe",
+  "operator": "Airtel",
+  "price": 18,
+  "validityDays": 28,
+  "dataPerDayGB": null,
+  "totalDataGB": null,
+  "unlimited5G": false,
+  "calls": null,
+  "sms": null,
+  "ott": [],
+  "category": "Other Packs"
+ }
+]
