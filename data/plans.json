@@ -1,0 +1,1967 @@
+{
+  "operators": {
+    "jio": {
+      "checkedAt": "2026-12-11T15:07:40.063Z",
+      "plans": [
+        {
+          "id": "jio:1019968",
+          "operator": "jio",
+          "circles": "all",
+          "price": 448,
+          "validityDays": 84,
+          "validityText": "84 days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "1000",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019967",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1748,
+          "validityDays": 336,
+          "validityText": "336 days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "3600",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019025",
+          "operator": "jio",
+          "circles": "all",
+          "price": 319,
+          "validityDays": 30,
+          "validityText": "Calendar Month",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 45,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031759",
+          "operator": "jio",
+          "circles": "all",
+          "price": 339,
+          "validityDays": 30,
+          "validityText": "Calendar Month",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 45,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019050",
+          "operator": "jio",
+          "circles": "all",
+          "price": 355,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 25,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019117",
+          "operator": "jio",
+          "circles": "all",
+          "price": 365,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 25,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "TRAI Mandated Packs",
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033704",
+          "operator": "jio",
+          "circles": "all",
+          "price": 197,
+          "validityDays": 30,
+          "validityText": "Calendar Month",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "300",
+          "benefits": [],
+          "categories": [
+            "TRAI Mandated Packs"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033703",
+          "operator": "jio",
+          "circles": "all",
+          "price": 196,
+          "validityDays": 30,
+          "validityText": "30 days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "300",
+          "benefits": [],
+          "categories": [
+            "TRAI Mandated Packs"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033702",
+          "operator": "jio",
+          "circles": "all",
+          "price": 177,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "300",
+          "benefits": [],
+          "categories": [
+            "TRAI Mandated Packs"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033705",
+          "operator": "jio",
+          "circles": "all",
+          "price": 147,
+          "validityDays": 22,
+          "validityText": "22 days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "300",
+          "benefits": [],
+          "categories": [
+            "TRAI Mandated Packs"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033744",
+          "operator": "jio",
+          "circles": "all",
+          "price": 399,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": true,
+          "unlimited5G": true,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioGames Mobile",
+            "FanCode",
+            "JioHotstar",
+            "Justdial Lite",
+            "Hyperlocal coupons",
+            "Digital Diary",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Youth & Gaming"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1032484",
+          "operator": "jio",
+          "circles": "all",
+          "price": 200,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 30,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "YouTube Premium",
+            "Prime Video Mobile",
+            "JioHotstar",
+            "Sony LIV",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanccha Lannka",
+            "ETVWin",
+            "Chaupal",
+            "Hoichoi",
+            "FanCode",
+            "Times Play",
+            "Tarang Plus",
+            "JioTV"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1018982",
+          "operator": "jio",
+          "circles": "all",
+          "price": 349,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 56,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033485",
+          "operator": "jio",
+          "circles": "all",
+          "price": 3599,
+          "validityDays": 365,
+          "validityText": "365 Days",
+          "dataPerDayGB": 2.5,
+          "totalDataGB": 912.5,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Annual and long term plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033745",
+          "operator": "jio",
+          "circles": "all",
+          "price": 3999,
+          "validityDays": 365,
+          "validityText": "365 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": true,
+          "unlimited5G": true,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "FanCode",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans",
+            "Annual and long term plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019033",
+          "operator": "jio",
+          "circles": "all",
+          "price": 899,
+          "validityDays": 90,
+          "validityText": "90 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 200,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1032479",
+          "operator": "jio",
+          "circles": "all",
+          "price": 55,
+          "validityDays": null,
+          "validityText": "",
+          "dataPerDayGB": null,
+          "totalDataGB": 3,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioStar",
+            "Sony Entertainment",
+            "Sun TV Network",
+            "Warner Bros. Discovery",
+            "ETV"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1032099",
+          "operator": "jio",
+          "circles": "all",
+          "price": 111,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": null,
+          "totalDataGB": 5,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Popular Plans",
+            "Youth & Gaming",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1032084",
+          "operator": "jio",
+          "circles": "all",
+          "price": 500,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 56,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "YouTube Premium",
+            "Prime Video Mobile",
+            "JioHotstar",
+            "Sony LIV",
+            "JioGames Mobile",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanchha Lannka",
+            "ETVWin",
+            "Chaupal",
+            "Hoichoi",
+            "FanCode",
+            "Times Play",
+            "Tarang Plus",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019090",
+          "operator": "jio",
+          "circles": "all",
+          "price": 999,
+          "validityDays": 98,
+          "validityText": "98 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 196,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031292",
+          "operator": "jio",
+          "circles": "all",
+          "price": 450,
+          "validityDays": 36,
+          "validityText": "36 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 72,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioCloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031991",
+          "operator": "jio",
+          "circles": "all",
+          "price": 149,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 10,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioHotstar"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033746",
+          "operator": "jio",
+          "circles": "all",
+          "price": 50,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": true,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Popular Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019038",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1299,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "Netflix(Mobile)",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019133",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1049,
+          "validityDays": 84,
+          "validityText": "84 days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "Sony LIV",
+            "ZEE 5",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019039",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1029,
+          "validityDays": 84,
+          "validityText": "84 days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "Amazon Prime Lite",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019040",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1028,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "Swiggy",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1020256",
+          "operator": "jio",
+          "circles": "all",
+          "price": 949,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioHotstar",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019027",
+          "operator": "jio",
+          "circles": "all",
+          "price": 859,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 168,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019031",
+          "operator": "jio",
+          "circles": "all",
+          "price": 749,
+          "validityDays": 72,
+          "validityText": "72 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 164,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019030",
+          "operator": "jio",
+          "circles": "all",
+          "price": 719,
+          "validityDays": 70,
+          "validityText": "70 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 140,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019002",
+          "operator": "jio",
+          "circles": "all",
+          "price": 629,
+          "validityDays": 56,
+          "validityText": "56 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 112,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1032163",
+          "operator": "jio",
+          "circles": "all",
+          "price": 459,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 61,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioGames Mobile",
+            "FanCode",
+            "Snapchat+",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Youth & Gaming"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019972",
+          "operator": "jio",
+          "circles": "all",
+          "price": 445,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 56,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "Sony LIV",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanccha Lannka",
+            "ETV Win",
+            "Chaupal",
+            "Hoichoi",
+            "FanCode",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033738",
+          "operator": "jio",
+          "circles": "all",
+          "price": 10000,
+          "validityDays": 1095,
+          "validityText": "3 Years",
+          "dataPerDayGB": 2.5,
+          "totalDataGB": 2737.5,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Annual and long term plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019769",
+          "operator": "jio",
+          "circles": "all",
+          "price": 2025,
+          "validityDays": 200,
+          "validityText": "200 Days",
+          "dataPerDayGB": 2.5,
+          "totalDataGB": 500,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019017",
+          "operator": "jio",
+          "circles": "all",
+          "price": 889,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 126,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioSaavn Pro",
+            "JioTv",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019036",
+          "operator": "jio",
+          "circles": "all",
+          "price": 666,
+          "validityDays": 70,
+          "validityText": "70 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 105,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019001",
+          "operator": "jio",
+          "circles": "all",
+          "price": 579,
+          "validityDays": 56,
+          "validityText": "56 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 84,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019114",
+          "operator": "jio",
+          "circles": "all",
+          "price": 329,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 42,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioSaavn Pro",
+            "JioTv",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1018966",
+          "operator": "jio",
+          "circles": "all",
+          "price": 299,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 42,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1018968",
+          "operator": "jio",
+          "circles": "all",
+          "price": 239,
+          "validityDays": 22,
+          "validityText": "22 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 33,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019035",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1799,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 3,
+          "totalDataGB": 252,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "Netflix(Basic)",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans",
+            "Entertainment Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019005",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1199,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 3,
+          "totalDataGB": 252,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019004",
+          "operator": "jio",
+          "circles": "all",
+          "price": 449,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": 3,
+          "totalDataGB": 84,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Popular Plans",
+            "Unlimited Plans"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1030385",
+          "operator": "jio",
+          "circles": "all",
+          "price": 545,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": 2,
+          "totalDataGB": 61,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "JioGames Cloud",
+            "FanCode",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Youth & Gaming"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1030383",
+          "operator": "jio",
+          "circles": "all",
+          "price": 495,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 47,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/day",
+          "benefits": [
+            "JioGames Cloud",
+            "FanCode",
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Youth & Gaming"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031180",
+          "operator": "jio",
+          "circles": "all",
+          "price": 48,
+          "validityDays": 3,
+          "validityText": "3 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 0.009765625,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioGames Cloud"
+          ],
+          "categories": [
+            "Youth & Gaming"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1030630",
+          "operator": "jio",
+          "circles": "all",
+          "price": 298,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 3,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioGames Cloud"
+          ],
+          "categories": [
+            "Youth & Gaming"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031181",
+          "operator": "jio",
+          "circles": "all",
+          "price": 98,
+          "validityDays": 7,
+          "validityText": "7 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 0.009765625,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioGames Cloud"
+          ],
+          "categories": [
+            "Youth & Gaming"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033748",
+          "operator": "jio",
+          "circles": "all",
+          "price": 25,
+          "validityDays": 2,
+          "validityText": "2 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Unlimited 5G upgrade",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033709",
+          "operator": "jio",
+          "circles": "all",
+          "price": 15,
+          "validityDays": 1,
+          "validityText": "1 Day",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Unlimited 5G upgrade",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019111",
+          "operator": "jio",
+          "circles": "all",
+          "price": 51,
+          "validityDays": null,
+          "validityText": "Active Plan",
+          "dataPerDayGB": null,
+          "totalDataGB": 3,
+          "unlimitedData": false,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Unlimited 5G upgrade"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019112",
+          "operator": "jio",
+          "circles": "all",
+          "price": 101,
+          "validityDays": null,
+          "validityText": "Active Plan",
+          "dataPerDayGB": null,
+          "totalDataGB": 6,
+          "unlimitedData": false,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Unlimited 5G upgrade"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019113",
+          "operator": "jio",
+          "circles": "all",
+          "price": 151,
+          "validityDays": null,
+          "validityText": "Active Plan",
+          "dataPerDayGB": null,
+          "totalDataGB": 9,
+          "unlimitedData": false,
+          "unlimited5G": true,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Unlimited 5G upgrade"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033072",
+          "operator": "jio",
+          "circles": "all",
+          "price": 550,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 90,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "YouTube Premium",
+            "Amazon Prime Lite",
+            "JioHotstar",
+            "Sony LIV",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanccha Lannka",
+            "ETV Win",
+            "Chaupal",
+            "Hoichoi",
+            "FanCode",
+            "Times Play",
+            "Tarang Plus",
+            "JioTV"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033555",
+          "operator": "jio",
+          "circles": "all",
+          "price": 1000,
+          "validityDays": 365,
+          "validityText": "365 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "Canva",
+            "Jio Shield"
+          ],
+          "categories": [
+            "Entertainment Plans"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033050",
+          "operator": "jio",
+          "circles": "all",
+          "price": 2000,
+          "validityDays": 365,
+          "validityText": "365 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 365,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "YouTube Premium",
+            "Amazon Prime Lite",
+            "JioHotstar",
+            "Sony LIV",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanccha Lannka",
+            "ETV Win",
+            "Chaupal",
+            "Hoichoi",
+            "FanCode",
+            "Times Play",
+            "Tarang Plus",
+            "JioTV"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019047",
+          "operator": "jio",
+          "circles": "all",
+          "price": 175,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 10,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "Sony LIV",
+            "ZEE 5",
+            "Lionsgate Play",
+            "Discovery+",
+            "Sun NXT",
+            "Kanccha Lannka",
+            "ETV Win",
+            "Chaupal",
+            "Hoichoi",
+            "JioTV"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031992",
+          "operator": "jio",
+          "circles": "all",
+          "price": 195,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 15,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioHotstar"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031990",
+          "operator": "jio",
+          "circles": "all",
+          "price": 100,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 6,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioHotstar"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031989",
+          "operator": "jio",
+          "circles": "all",
+          "price": 79,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 3,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "JioHotstar"
+          ],
+          "categories": [
+            "Entertainment Plans",
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031051",
+          "operator": "jio",
+          "circles": "all",
+          "price": 77,
+          "validityDays": 5,
+          "validityText": "5 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 3,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [
+            "Sony LIV"
+          ],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031341",
+          "operator": "jio",
+          "circles": "all",
+          "price": 103,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": null,
+          "totalDataGB": 5,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019974",
+          "operator": "jio",
+          "circles": "all",
+          "price": 69,
+          "validityDays": 7,
+          "validityText": "7 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 6,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1017901",
+          "operator": "jio",
+          "circles": "all",
+          "price": 49,
+          "validityDays": 1,
+          "validityText": "1 Day",
+          "dataPerDayGB": null,
+          "totalDataGB": 25,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031036",
+          "operator": "jio",
+          "circles": "all",
+          "price": 39,
+          "validityDays": 3,
+          "validityText": "3 Days",
+          "dataPerDayGB": 3,
+          "totalDataGB": 9,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019864",
+          "operator": "jio",
+          "circles": "all",
+          "price": 29,
+          "validityDays": 2,
+          "validityText": "2 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 2,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019863",
+          "operator": "jio",
+          "circles": "all",
+          "price": 19,
+          "validityDays": 1,
+          "validityText": "1 Day",
+          "dataPerDayGB": null,
+          "totalDataGB": 1,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019501",
+          "operator": "jio",
+          "circles": "all",
+          "price": 11,
+          "validityDays": null,
+          "validityText": "1 Hour",
+          "dataPerDayGB": null,
+          "totalDataGB": 10,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019975",
+          "operator": "jio",
+          "circles": "all",
+          "price": 139,
+          "validityDays": 7,
+          "validityText": "7 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 12,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019041",
+          "operator": "jio",
+          "circles": "all",
+          "price": 219,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 30,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019042",
+          "operator": "jio",
+          "circles": "all",
+          "price": 289,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 40,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019043",
+          "operator": "jio",
+          "circles": "all",
+          "price": 359,
+          "validityDays": 30,
+          "validityText": "30 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": 50,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Data Packs"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033747",
+          "operator": "jio",
+          "circles": "all",
+          "price": 60,
+          "validityDays": null,
+          "validityText": "",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Top-up Voucher"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1007161",
+          "operator": "jio",
+          "circles": "all",
+          "price": 20,
+          "validityDays": null,
+          "validityText": "",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Top-up Voucher"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1007160",
+          "operator": "jio",
+          "circles": "all",
+          "price": 10,
+          "validityDays": null,
+          "validityText": "",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Top-up Voucher"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019016",
+          "operator": "jio",
+          "circles": "all",
+          "price": 799,
+          "validityDays": 84,
+          "validityText": "84 Days",
+          "dataPerDayGB": 1.5,
+          "totalDataGB": 126,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "100 SMS/Day",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1019018",
+          "operator": "jio",
+          "circles": "all",
+          "price": 189,
+          "validityDays": 28,
+          "validityText": "28 days",
+          "dataPerDayGB": null,
+          "totalDataGB": 2,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": "Unlimited",
+          "sms": "300",
+          "benefits": [
+            "JioTV",
+            "JioAICloud"
+          ],
+          "categories": [
+            "Value"
+          ],
+          "kind": "plan",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031655",
+          "operator": "jio",
+          "circles": "all",
+          "price": 396,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Value"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1031654",
+          "operator": "jio",
+          "circles": "all",
+          "price": 196,
+          "validityDays": 28,
+          "validityText": "28 Days",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Value"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        },
+        {
+          "id": "jio:1033208",
+          "operator": "jio",
+          "circles": "all",
+          "price": 300,
+          "validityDays": null,
+          "validityText": "5th September 2027",
+          "dataPerDayGB": null,
+          "totalDataGB": null,
+          "unlimitedData": false,
+          "unlimited5G": false,
+          "calls": null,
+          "sms": null,
+          "benefits": [],
+          "categories": [
+            "Value"
+          ],
+          "kind": "addon",
+          "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+        }
+      ]
+    }
+  }
+}
