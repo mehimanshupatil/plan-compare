@@ -6,6 +6,8 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
-    "types": ["node"]
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   }
 }

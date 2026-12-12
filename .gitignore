@@ -15,3 +15,5 @@ node_modules/
 .claude/
 # local probe output
 results/
+test-results/
+playwright-report/

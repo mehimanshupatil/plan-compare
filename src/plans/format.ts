@@ -43,3 +43,9 @@ export function sms(p: Plan): string {
 export function extras(p: Plan): string[] {
   return [...(p.unlimited5G && !p.unlimitedData ? ['Unlimited 5G'] : []), ...p.benefits]
 }
+
+/** "₹10.68" or "₹12.5": cost per day or per GB, with enough decimals to tell plans apart. */
+export const rate = (rupees: number | null) =>
+  rupees == null
+    ? NONE
+    : `₹${rupees.toLocaleString('en-IN', { maximumFractionDigits: rupees < 10 ? 2 : 1 })}`

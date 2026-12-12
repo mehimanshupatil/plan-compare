@@ -1,26 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { calls, data, extras, NONE, price, sms, validity } from './format.ts'
-import type { Plan } from './plan.ts'
-
-const plan = (over: Partial<Plan>): Plan => ({
-  id: 'jio:1',
-  operator: 'jio',
-  circles: 'all',
-  price: 299,
-  validityDays: 28,
-  validityText: '28 Days',
-  dataPerDayGB: null,
-  totalDataGB: null,
-  unlimitedData: false,
-  unlimited5G: false,
-  calls: 'Unlimited',
-  sms: null,
-  benefits: [],
-  categories: ['Popular Plans'],
-  kind: 'plan',
-  rechargeUrl: 'https://www.jio.com/',
-  ...over,
-})
+import { calls, data, extras, NONE, price, rate, sms, validity } from './format.ts'
+import { plan } from './plan.fixture.ts'
 
 describe('plan formatting', () => {
   it('formats price in Indian grouping', () => expect(price(10000)).toBe('₹10,000'))
@@ -54,6 +34,12 @@ describe('plan formatting', () => {
     ['50 SMS', '50 total'],
     [null, NONE],
   ])('sms %s → %s', (text, out) => expect(sms(plan({ sms: text }))).toBe(out))
+
+  it.each([
+    [10.678, '₹10.7'],
+    [9.333, '₹9.33'],
+    [null, NONE],
+  ])('rate %s → %s', (n, out) => expect(rate(n)).toBe(out))
 
   it('tags unlimited 5G only when data is not already unlimited', () => {
     expect(extras(plan({ unlimited5G: true, benefits: ['JioTV'] }))).toEqual([

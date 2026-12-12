@@ -15,20 +15,31 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "knip": "knip",
-    "fetch:plans": "node pipeline/run.ts"
+    "fetch:plans": "node pipeline/run.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@base-ui/react": "^1.9.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
     "dayjs": "^1.11.23",
+    "nuqs": "^2.10.3",
     "p-retry": "^9.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.7",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "knip": "^6.55.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
