@@ -1,13 +1,12 @@
 // Airtel prices plans per circle. Its site calls one JSON API per circle and gets the answer back
 // DES-encrypted; we make the same call and decrypt it the same way.
 import { createDecipheriv, createHash, randomBytes } from 'node:crypto'
-import { setTimeout as sleep } from 'node:timers/promises'
 import { z } from 'zod'
 import { CIRCLES, type Circle } from '../../src/plans/circles.ts'
 import type { Plan } from '../../src/plans/plan.ts'
 import { get } from '../http.ts'
-import { mergeCircles } from '../merge.ts'
 import { gigabytes, parseValidityDays } from '../parse.ts'
+import type { ScopeFetch } from '../source.ts'
 
 const RECHARGE_URL = 'https://www.airtel.in/recharge-online'
 
@@ -66,15 +65,11 @@ async function fetchCircle(circleId: number): Promise<unknown> {
   return JSON.parse(decryptAirtel((await response.json()) as string, googleCookie))
 }
 
-/** Every circle's decrypted response, one request at a time with a pause between, to be polite. */
-export async function fetchAirtel(): Promise<Partial<Record<Circle, unknown>>> {
-  const byCircle: Partial<Record<Circle, unknown>> = {}
-  for (const { key } of CIRCLES) {
-    byCircle[key] = await fetchCircle(AIRTEL_CIRCLE_IDS[key])
-    await sleep(1_500)
-  }
-  return byCircle
-}
+/** One fetch per circle. */
+export const AIRTEL_SCOPES: ScopeFetch[] = CIRCLES.map(({ key }) => ({
+  covers: [key],
+  fetch: async () => normalizeAirtelCircle(await fetchCircle(AIRTEL_CIRCLE_IDS[key]), key),
+}))
 
 // Only the parts we read.
 const AirtelResponse = z.object({
@@ -193,13 +188,4 @@ export function normalizeAirtelCircle(raw: unknown, circle: Circle): Plan[] {
     }
   }
   return [...byId.values()]
-}
-
-export function normalizeAirtel(raw: unknown): Plan[] {
-  const byCircle = raw as Partial<Record<Circle, unknown>>
-  return mergeCircles(
-    (Object.entries(byCircle) as [Circle, unknown][]).map(([circle, r]) =>
-      normalizeAirtelCircle(r, circle),
-    ),
-  )
 }

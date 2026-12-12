@@ -9,6 +9,7 @@ import type { Plan } from '../../src/plans/plan.ts'
 import { get } from '../http.ts'
 import { mergeCircles } from '../merge.ts'
 import { gigabytes, parseValidityDays } from '../parse.ts'
+import type { ScopeFetch } from '../source.ts'
 
 const PAGE_URL = 'https://www.myvi.in/prepaid/online-mobile-recharge'
 const RECHARGE_URL = PAGE_URL
@@ -90,17 +91,20 @@ async function fetchCircle(code: string): Promise<Record<string, unknown[]>> {
   )
 }
 
-type ViCircleData = { circle: Circle; categorized: Record<string, unknown[]> }
-
-/** Every circle's plan data, one page at a time with a pause between, to be polite. */
-export async function fetchVi(): Promise<ViCircleData[]> {
-  const pages: ViCircleData[] = []
-  for (const [code, circle] of VI_CIRCLE_CODES) {
-    pages.push({ circle, categorized: await fetchCircle(code) })
-    await sleep(1_500)
-  }
-  return pages
-}
+/** One fetch per circle; Tamil Nadu's reads Chennai's page and the rest of the state's. */
+export const VI_SCOPES: ScopeFetch[] = [...new Set(VI_CIRCLE_CODES.map(([, c]) => c))].map(
+  (circle) => ({
+    covers: [circle],
+    fetch: async () => {
+      const perPage: Plan[][] = []
+      for (const [code] of VI_CIRCLE_CODES.filter(([, c]) => c === circle)) {
+        if (perPage.length) await sleep(1_500)
+        perPage.push(normalizeViCircle(await fetchCircle(code), circle))
+      }
+      return mergeCircles(perPage)
+    },
+  }),
+)
 
 // Only the fields we read. Vi's field names are its own; anything else may change freely.
 const text = z.string().nullish()
@@ -255,12 +259,4 @@ export function normalizeViCircle(categorized: Record<string, unknown[]>, circle
       if (!byId.has(plan.id)) byId.set(plan.id, plan)
     }
   return [...byId.values()]
-}
-
-export function normalizeVi(raw: unknown): Plan[] {
-  return mergeCircles(
-    (raw as ViCircleData[]).map(({ circle, categorized }) =>
-      normalizeViCircle(categorized, circle),
-    ),
-  )
 }

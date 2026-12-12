@@ -5,9 +5,9 @@ import { CaretDownIcon, MapPinIcon } from '@phosphor-icons/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import { NuqsAdapter } from 'nuqs/adapters/react'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary'
-import type { CirclePlans } from '../plans/circle-plans.ts'
+import { type CirclePlans, type Notice, withFreshness } from '../plans/circle-plans.ts'
 import { circleName } from '../plans/circles.ts'
 import { NO_FILTERS } from '../plans/filters.ts'
 import { OPERATOR_NAMES, type Operator } from '../plans/plan.ts'
@@ -26,8 +26,9 @@ type Props = {
 }
 
 /** "Jio, Airtel · prices checked 12 Dec 2026" (the oldest check, to be safe). */
-function describe({ checkedAt }: CirclePlans) {
+function describe(checkedAt: CirclePlans['checkedAt']): string | null {
   const operators = Object.keys(checkedAt) as Operator[]
+  if (operators.length === 0) return null
   const oldest = Object.values(checkedAt).sort()[0]
   return `${operators.map((o) => OPERATOR_NAMES[o]).join(', ')} · prices checked ${dayjs(oldest).format('D MMM YYYY')}`
 }
@@ -37,7 +38,12 @@ function Views({ national }: Props) {
   const [circle, setCircle] = useCircle(() => setPickerOpen(true))
   const query = useCirclePlans(circle)
   const shown = query.data ?? national
-  const plans = shown.plans
+  // Freshness depends on today, so it's worked out only in the browser: the page is built earlier
+  const now = useNow()
+  const fresh = now
+    ? withFreshness(shown, now)
+    : { plans: shown.plans, notices: [], checkedAt: shown.checkedAt }
+  const plans = fresh.plans
 
   const [view, setView] = useView()
   const [, setFilters] = useFilters()
@@ -68,7 +74,7 @@ function Views({ national }: Props) {
             <span className="sr-only">{circle ? ', change circle' : ''}</span>
             <CaretDownIcon size={12} weight="bold" aria-hidden />
           </button>
-          <span>{describe(shown)}</span>
+          <span>{describe(fresh.checkedAt)}</span>
         </div>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           {view === 'picks' ? 'How much data, for how long?' : 'All prepaid plans'}
@@ -85,6 +91,7 @@ function Views({ national }: Props) {
           </Tabs.Tab>
         </Tabs.List>
         <CircleStatus circle={circle} query={query} onChoose={() => setPickerOpen(true)} />
+        <FreshnessNotices notices={fresh.notices} />
       </header>
       <CirclePicker
         circle={circle}
@@ -106,6 +113,50 @@ function Views({ national }: Props) {
 }
 
 /** Why the list may be national-only right now: no circle yet, loading, or failed to load. */
+/** Today's date once the page is running in the browser; null while it's being built. */
+function useNow(): Date | null {
+  const [now, setNow] = useState<Date | null>(null)
+  useEffect(() => setNow(new Date()), [])
+  return now
+}
+
+const listFormat = new Intl.ListFormat('en-IN', { type: 'conjunction' })
+
+/**
+ * One line for operators whose prices may be out of date, one for those taken out after a week
+ * without a successful fetch, each with the oldest last-checked date among them.
+ */
+function FreshnessNotices({ notices }: { notices: Notice[] }) {
+  const lines = (['stale', 'unavailable'] as const).flatMap((state) => {
+    const these = notices.filter((n) => n.state === state)
+    if (these.length === 0) return []
+    const who = listFormat.format(these.map((n) => OPERATOR_NAMES[n.operator]))
+    const when = dayjs(these.map((n) => n.checkedAt).sort()[0]).format('D MMM YYYY')
+    return [
+      {
+        state,
+        text:
+          state === 'stale'
+            ? `${who} prices may be out of date: we couldn't check them on schedule. Last checked ${when}.`
+            : `${who} plans are hidden: we haven't been able to check them since ${when}.`,
+      },
+    ]
+  })
+  if (lines.length === 0) return null
+  return (
+    <ul className="mt-2 space-y-1 text-sm">
+      {lines.map(({ state, text }) => (
+        <li
+          key={state}
+          className={`rounded-xl px-3 py-2 text-pretty ${state === 'stale' ? 'bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200' : 'bg-zinc-200/60 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'}`}
+        >
+          {text}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function CircleStatus({
   circle,
   query,
@@ -119,7 +170,7 @@ function CircleStatus({
   if (!circle)
     return (
       <p className={`${box} bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200`}>
-        Showing Jio's national plans. Choose your circle to add Airtel's.
+        Showing Jio's national plans. Choose your circle to add Airtel, Vi and BSNL.
         <button
           type="button"
           onClick={onChoose}

@@ -39,9 +39,13 @@ export const Plan = z.object({
 })
 export type Plan = z.infer<typeof Plan>
 
+/** What an operator's plans are fetched by: one circle, or 'all' for a national list (Jio). */
+export const Scope = z.union([z.literal('all'), Circle])
+export type Scope = z.infer<typeof Scope>
+
 export const OperatorSnapshot = z.object({
-  /** When the operator was last fetched successfully. */
-  checkedAt: z.iso.datetime(),
+  /** When each circle was last fetched successfully; a failed circle keeps its old time and plans. */
+  fetchedAt: z.partialRecord(Scope, z.iso.datetime()),
   plans: z.array(Plan),
 })
 export const PlanData = z.object({

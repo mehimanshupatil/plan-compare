@@ -9,6 +9,7 @@ import type { Plan } from '../../src/plans/plan.ts'
 import { get } from '../http.ts'
 import { mergeCircles } from '../merge.ts'
 import { gigabytes, parseValidityDays } from '../parse.ts'
+import type { ScopeFetch } from '../source.ts'
 
 const PAGE_URL = 'https://bsnl.co.in/pricing-plans/prepaid'
 const API = 'https://bsnl.co.in/api/bsnl-proxy/myBsnlApp/rest/v2.0/prepaidvouchers'
@@ -71,34 +72,43 @@ async function openSession(): Promise<string> {
   return session
 }
 
-type BsnlCircleData = { bsnl: string; circle: Circle; rows: unknown[] }
+let session: string | undefined
 
-/** Every circle's rows from every tab, one request at a time with a pause between. */
-export async function fetchBsnl(): Promise<BsnlCircleData[]> {
-  let session = await openSession()
-  const circles: BsnlCircleData[] = []
-  for (const [bsnl, name, circle] of BSNL_CIRCLES) {
-    const [circleId, zoneId] = bsnl.split('/')
-    const rows: unknown[] = []
-    for (const tab of Object.keys(TABS)) {
-      const url = `${API}/circleid/${circleId}/zoneid/${zoneId}/tabname/${tab}`
-      let response = await get(url, { Cookie: session, Referer: PAGE_URL })
-      // The anonymous session lasts under an hour; open a new one if it ran out
-      if (response.status === 401 || response.status === 403) {
-        session = await openSession()
-        response = await get(url, { Cookie: session, Referer: PAGE_URL })
-      }
-      if (!response.ok) throw new Error(`BSNL ${name} ${tab} answered ${response.status}`)
-      const body = (await response.json()) as { ROWSET?: { ROW?: unknown[] } }
-      // An empty tab has no ROWSET.ROW
-      rows.push(...(body.ROWSET?.ROW ?? []))
-      await sleep(1_000)
+/** One BSNL circle's rows from every tab, one request at a time with a pause between. */
+async function fetchBsnlCircle(bsnl: string, name: string): Promise<unknown[]> {
+  const [circleId, zoneId] = bsnl.split('/')
+  const rows: unknown[] = []
+  for (const tab of Object.keys(TABS)) {
+    const url = `${API}/circleid/${circleId}/zoneid/${zoneId}/tabname/${tab}`
+    session ??= await openSession()
+    let response = await get(url, { Cookie: session, Referer: PAGE_URL })
+    // The anonymous session lasts under an hour; open a new one if it ran out
+    if (response.status === 401 || response.status === 403) {
+      session = await openSession()
+      response = await get(url, { Cookie: session, Referer: PAGE_URL })
     }
-    if (rows.length === 0) throw new Error(`BSNL ${name} has no plans in any tab`)
-    circles.push({ bsnl, circle, rows })
+    if (!response.ok) throw new Error(`BSNL ${name} ${tab} answered ${response.status}`)
+    const body = (await response.json()) as { ROWSET?: { ROW?: unknown[] } }
+    // An empty tab has no ROWSET.ROW
+    rows.push(...(body.ROWSET?.ROW ?? []))
+    await sleep(1_000)
   }
-  return circles
+  if (rows.length === 0) throw new Error(`BSNL ${name} has no plans in any tab`)
+  return rows
 }
+
+/** One fetch per circle of ours, reading each BSNL circle in it; Maharashtra's covers Mumbai too. */
+export const BSNL_SCOPES: ScopeFetch[] = [...new Set(BSNL_CIRCLES.map(([, , c]) => c))].map(
+  (circle) => ({
+    covers: circle === 'mh' ? ['mh', 'mum'] : [circle],
+    fetch: async () => {
+      const perBsnlCircle: Plan[][] = []
+      for (const [bsnl, name] of BSNL_CIRCLES.filter(([, , c]) => c === circle))
+        perBsnlCircle.push(normalizeBsnlCircle(await fetchBsnlCircle(bsnl, name), circle))
+      return mergeCircles(perBsnlCircle)
+    },
+  }),
+)
 
 // Only the fields we read. BSNL sends 0 for some empty text fields, so those are read leniently.
 const lenientText = z
@@ -202,10 +212,4 @@ export function normalizeBsnlCircle(rows: unknown[], circle: Circle): Plan[] {
     else if (!seen.categories.includes(plan.categories[0])) seen.categories.push(plan.categories[0])
   }
   return [...byId.values()]
-}
-
-export function normalizeBsnl(raw: unknown): Plan[] {
-  return mergeCircles(
-    (raw as BsnlCircleData[]).map(({ rows, circle }) => normalizeBsnlCircle(rows, circle)),
-  )
 }

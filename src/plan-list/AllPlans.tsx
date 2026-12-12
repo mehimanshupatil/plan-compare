@@ -272,6 +272,11 @@ export function AllPlans({
               </li>
             ))}
           </ul>
+        ) : plans.length === 0 ? (
+          // Every operator here is unavailable; the notice above says why
+          <p className="rounded-2xl border border-dashed border-zinc-300 px-4 py-12 text-center font-medium dark:border-zinc-700">
+            No plans to show right now
+          </p>
         ) : (
           <div className="rounded-2xl border border-dashed border-zinc-300 px-4 py-12 text-center dark:border-zinc-700">
             <p className="font-medium">No plans match these filters</p>

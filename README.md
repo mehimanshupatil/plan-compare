@@ -14,14 +14,18 @@ before recharging.
   their files; the push to `main` then deploys the site.
 - BSNL can't be reached from GitHub's runners, so it's fetched from the owner's Mac (below) and
   only `data/plans/bsnl.json` is committed from there.
-- A failing operator keeps its last good data and fails the run, so you get an email.
+- Plans are fetched circle by circle on the 1st and 16th. The workflow runs daily at 06:00 IST
+  and retries only circles whose fetch failed (on most days, nothing). A failing circle keeps its
+  last good data and fails the run, naming it, so you get an email.
+- The site works out freshness in the visitor's browser from each circle's last fetch: prices are
+  marked "may be out of date" once a scheduled fetch is missed, and hidden a week after that.
 
 ## Develop
 
 ```sh
 pnpm install
 pnpm dev            # site at http://localhost:4321/plan-compare/
-pnpm fetch:plans    # fetch Jio, Airtel and Vi into data/plans/ (or: pnpm fetch:plans vi)
+pnpm fetch:plans    # fetch due circles of Jio, Airtel and Vi (--all: every circle; or name one: vi)
 pnpm test           # normaliser tests against saved real responses
 pnpm lint && pnpm check && pnpm knip
 ```
@@ -30,13 +34,14 @@ Node 24 runs the pipeline's TypeScript directly; there is no build step for it.
 
 ## BSNL from a Mac
 
-`pnpm fetch:bsnl` fetches every BSNL circle and tab (about 3 minutes), validates the plans and
-writes `data/plans/bsnl.json`. On `main` it then commits only that file, pulls with rebase and
-pushes, which deploys the site. It stops without committing if any plan is invalid, without
-pushing if the rebase conflicts, and only writes the file on any other branch. Add `--no-push` to
-commit without pushing.
+`pnpm fetch:bsnl` fetches the BSNL circles that are due (every circle and tab on the 1st and
+16th, about 3 minutes; on other days only circles that failed; `--all` for everything), validates
+them and writes `data/plans/bsnl.json`. On `main` it then commits only that file, pulls with rebase
+and pushes, which deploys the site. A circle that fails keeps its last good data and fails the job;
+the rebase conflicting stops it before pushing; on any other branch it only writes the file. Add
+`--no-push` to commit without pushing.
 
-To run it on the 1st and 16th at 10:00 (a sleeping Mac runs it on the next wake):
+To run it daily at 10:00 (a sleeping Mac runs it on the next wake):
 
 ```sh
 pnpm bsnl:schedule install     # adds ~/Library/LaunchAgents/plan-compare.fetch-bsnl.plist

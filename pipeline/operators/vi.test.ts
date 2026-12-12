@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Plan } from '../../src/plans/plan.ts'
-import { extractCategorizedData, normalizeVi, normalizeViCircle } from './vi.ts'
+import { mergeCircles } from '../merge.ts'
+import { extractCategorizedData, normalizeViCircle } from './vi.ts'
 
 // Real Vi prepaid pages for Delhi and Kerala, saved 2026-12-12 (cut to the scripts with the data).
 const page = (circle: string) =>
@@ -106,10 +107,7 @@ describe('normalizeViCircle', () => {
 })
 
 describe('across circles', () => {
-  const merged = normalizeVi([
-    { circle: 'dl', categorized: dlData },
-    { circle: 'kl', categorized: klData },
-  ])
+  const merged = mergeCircles([delhi, normalizeViCircle(klData, 'kl')])
 
   it('stores a plan sold in both circles once, with both circles', () => {
     const p1749 = find(merged, 1749)

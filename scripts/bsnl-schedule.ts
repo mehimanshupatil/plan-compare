@@ -1,5 +1,6 @@
-// Installs or removes the launchd job that runs `pnpm fetch:bsnl` on this Mac on the 1st and 16th
-// at 10:00. launchd runs a missed time once on the next wake, so a sleeping Mac catches up.
+// Installs or removes the launchd job that runs `pnpm fetch:bsnl` on this Mac daily at 10:00. It
+// fetches everything on the 1st and 16th and only retries failed circles on other days (usually
+// nothing). launchd runs a missed time once on the next wake, so a sleeping Mac catches up.
 // Usage: node scripts/bsnl-schedule.ts install | uninstall | print
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -14,10 +15,6 @@ const logPath = join(homedir(), 'Library/Logs', `${LABEL}.log`)
 const domain = `gui/${userInfo().uid}`
 
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-const when = [1, 16].map(
-  (day) =>
-    `    <dict><key>Day</key><integer>${day}</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>`,
-)
 // A login shell, so node, pnpm and git's credentials are found as in Terminal
 const plist = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -31,9 +28,7 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
     <string>cd ${xml(JSON.stringify(repo))} &amp;&amp; pnpm fetch:bsnl</string>
   </array>
   <key>StartCalendarInterval</key>
-  <array>
-${when.join('\n')}
-  </array>
+  <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>${xml(logPath)}</string>
   <key>StandardErrorPath</key><string>${xml(logPath)}</string>
 </dict>
@@ -52,7 +47,7 @@ switch (process.argv[2]) {
     writeFileSync(plistPath, plist)
     unload()
     execFileSync('launchctl', ['bootstrap', domain, plistPath], { stdio: 'inherit' })
-    console.log(`Installed ${plistPath}\nRuns on the 1st and 16th at 10:00; log: ${logPath}`)
+    console.log(`Installed ${plistPath}\nRuns daily at 10:00; log: ${logPath}`)
     break
   case 'uninstall':
     unload()

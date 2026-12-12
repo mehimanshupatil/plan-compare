@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { Plan } from '../../src/plans/plan.ts'
 import { getJson } from '../http.ts'
 import { gigabytes, parseValidityDays } from '../parse.ts'
+import type { ScopeFetch } from '../source.ts'
 
 const URL =
   'https://www.jio.com/api/jio-mdmdata-service/mdmdata/recharge/plans?productType=MOBILITY&billingType=1'
@@ -40,7 +41,10 @@ type JioPlan = z.infer<
   typeof JioResponse
 >['planCategories'][number]['subCategories'][number]['plans'][number]
 
-export const fetchJio = (): Promise<unknown> => getJson(URL)
+/** One national list: a single fetch for every circle. */
+export const JIO_SCOPES: ScopeFetch[] = [
+  { covers: ['all'], fetch: async () => normalizeJio(await getJson(URL)) },
+]
 
 const NOT_APPLICABLE = /^(na|not allowed|used only for making isd calls)$/i
 

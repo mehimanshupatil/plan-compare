@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { Plan } from '../../src/plans/plan.ts'
+import { mergeCircles } from '../merge.ts'
 import mhPopular from './__fixtures__/bsnl/mh-popular.json'
-import { normalizeBsnl, normalizeBsnlCircle, parseBsnlData } from './bsnl.ts'
+import { normalizeBsnlCircle, parseBsnlData } from './bsnl.ts'
 
 // BSNL's real Popular tab for Maharashtra, saved 2026-12-11.
 const rows = mhPopular.ROWSET.ROW
@@ -71,10 +72,10 @@ describe('normalizeBsnlCircle', () => {
 })
 
 it('merges the same plan from two of BSNL circles into one of ours', () => {
-  const plans = normalizeBsnl([
-    { bsnl: '2/2', circle: 'br', rows },
-    { bsnl: '4/2', circle: 'br', rows },
-    { bsnl: '2/1', circle: 'ka', rows },
+  const plans = mergeCircles([
+    normalizeBsnlCircle(rows, 'br'),
+    normalizeBsnlCircle(rows, 'br'),
+    normalizeBsnlCircle(rows, 'ka'),
   ])
   expect(plans).toHaveLength(rows.length)
   expect(plans[0].circles).toEqual(['br', 'ka'])

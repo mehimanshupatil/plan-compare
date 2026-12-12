@@ -1,8 +1,10 @@
-// pnpm fetch:bsnl: run on the owner's Mac (by launchd on the 1st and 16th, or by hand), since
-// GitHub runners can't reach bsnl.co.in. Fetches and validates BSNL, then commits only BSNL's
-// file and pushes it to main, which deploys the site.
+// pnpm fetch:bsnl: run on the owner's Mac (daily by launchd, or by hand), since GitHub runners
+// can't reach bsnl.co.in. Fetches the BSNL circles that are due (all of them on the 1st and 16th,
+// otherwise only those that failed; `--all` for everything), then commits only BSNL's file and
+// pushes it to main, which deploys the site.
 //
-// - Invalid data: throws before writing, so nothing is committed.
+// - A circle that fails or gives invalid plans keeps its last good data; the rest are committed
+//   and the job exits with an error naming it.
 // - Not on main: writes the file and stops, so a feature branch never gets pushed by a timer.
 // - Rebase conflict: aborts the rebase and stops without pushing.
 // - `--no-push`: commit but don't pull or push.
@@ -16,22 +18,28 @@ const git = (...args: string[]) =>
 const file = fileURLToPath(dataFile('bsnl'))
 
 console.log(`${new Date().toISOString()} fetching BSNL…`)
-console.log(`bsnl: ${await updateOperator('bsnl')} plans written to ${file}`)
+const failed = await updateOperator('bsnl', { all: process.argv.includes('--all') })
 // The history update (#10) goes here, before the commit.
+/** Whatever got committed, a failed circle fails the job, naming it. */
+function done(): never {
+  if (failed.length) console.error(`Failed: ${failed.map((f) => `bsnl/${f.scope}`).join(', ')}`)
+  process.exit(failed.length ? 1 : 0)
+}
 
 const branch = git('branch', '--show-current')
 if (branch !== 'main') {
   console.log(`On branch "${branch}", not main: leaving the change uncommitted.`)
-  process.exit(0)
+  done()
 }
 if (git('status', '--porcelain', '--', file) === '') {
   console.log('No change in BSNL plans.')
-  process.exit(0)
+  done()
 }
 
-// A pathspec commit takes only BSNL's file, whatever else is staged
+// A pathspec commit takes only BSNL's file, whatever else is staged (add: the first run's is new)
+git('add', '--', file)
 git('commit', '--message', 'Update BSNL plan data', '--', file)
-if (process.argv.includes('--no-push')) process.exit(0)
+if (process.argv.includes('--no-push')) done()
 
 try {
   git('pull', '--rebase', '--autostash')
@@ -44,3 +52,4 @@ try {
 }
 git('push')
 console.log('Pushed to main.')
+done()
