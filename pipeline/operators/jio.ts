@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import type { Plan } from '../../src/plans/plan.ts'
 import { getJson } from '../http.ts'
+import { gigabytes, parseValidityDays } from '../parse.ts'
 
 const URL =
   'https://www.jio.com/api/jio-mdmdata-service/mdmdata/recharge/plans?productType=MOBILITY&billingType=1'
@@ -48,22 +49,6 @@ function detail(details: Map<string, string>, header: RegExp): string | null {
   for (const [h, v] of details)
     if (header.test(h) && !NOT_APPLICABLE.test(v.trim())) return v.trim()
   return null
-}
-
-function gigabytes(text: string): number | null {
-  const m = text.match(/([\d.]+)\s*(GB|MB)/i)
-  if (!m) return null
-  const n = Number(m[1])
-  return m[2].toUpperCase() === 'MB' ? n / 1024 : n
-}
-
-export function parseValidityDays(text: string): number | null {
-  const t = text.toLowerCase()
-  // A calendar month runs to the same date next month; 30 days is the fair comparison.
-  if (t.includes('calendar month')) return 30
-  const m = t.match(/(\d+)\s*(day|month|year)/)
-  if (!m) return null
-  return Number(m[1]) * { day: 1, month: 30, year: 365 }[m[2] as 'day' | 'month' | 'year']
 }
 
 function toPlan(p: JioPlan, categories: [string, ...string[]]): Plan {

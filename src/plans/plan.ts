@@ -1,6 +1,7 @@
 // The product's domain: one prepaid plan, normalised the same way for every operator.
 // Shared by the data pipeline (which validates against it before writing) and the site.
 import { z } from 'zod'
+import { Circle } from './circles.ts'
 
 export const Operator = z.enum(['jio', 'airtel', 'vi', 'bsnl'])
 export type Operator = z.infer<typeof Operator>
@@ -16,8 +17,8 @@ export const Plan = z.object({
   /** `<operator>:<operator's own plan id, or a benefits signature when it has none>` */
   id: z.string().min(3),
   operator: Operator,
-  /** 'all' for a national list (Jio); otherwise the circle codes the plan is sold in. */
-  circles: z.union([z.literal('all'), z.array(z.string().min(1)).nonempty()]),
+  /** 'all' for a national list (Jio); otherwise the circles the plan is sold in. */
+  circles: z.union([z.literal('all'), z.array(Circle).nonempty()]),
   price: z.number().int().positive(),
   /** null for packs that ride on an existing plan's validity (data add-ons, talktime). */
   validityDays: z.number().int().positive().nullable(),

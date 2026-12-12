@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Plan } from '../../src/plans/plan.ts'
-import { normalizeJio, parseValidityDays } from './jio.ts'
+import { parseValidityDays } from '../parse.ts'
+import { normalizeJio } from './jio.ts'
 
 // Real response saved 2026-12-11 from jio.com
 const raw = JSON.parse(readFileSync(new URL('./__fixtures__/jio.json', import.meta.url), 'utf8'))

@@ -1,21 +1,14 @@
 ---
-import dayjs from 'dayjs'
 import data from '../../data/plans.json'
 import Base from '../layouts/Base.astro'
 import { PlanList } from '../plan-list/PlanList.tsx'
-import { OPERATOR_NAMES, PlanData } from '../plans/plan'
+import { plansFor } from '../plans/circle-plans'
+import { PlanData } from '../plans/plan'
 
 // Validate at build time too: a bad data file fails the build instead of shipping a broken page.
-const { operators } = PlanData.parse(data)
-const snapshots = Object.entries(operators)
-const plans = snapshots.flatMap(([, s]) => s.plans)
-const checkedAt = snapshots.map(([, s]) => s.checkedAt).sort()[0]
-const summary = [
-  snapshots.map(([op]) => OPERATOR_NAMES[op as keyof typeof OPERATOR_NAMES]).join(', '),
-  checkedAt && `prices checked ${dayjs(checkedAt).format('D MMM YYYY')}`,
-]
-  .filter(Boolean)
-  .join(' · ')
+// The page carries only national plans; each circle's plans load from /plans/<circle>.json.
+const national = plansFor(PlanData.parse(data), null)
+const checkedAt = Object.values(national.checkedAt).sort()[0]
 ---
 
 <Base
@@ -24,6 +17,6 @@ const summary = [
   checkedAt={checkedAt}
 >
   <main>
-    <PlanList client:load plans={plans} summary={summary} />
+    <PlanList client:load national={national} />
   </main>
 </Base>

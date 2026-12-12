@@ -3,6 +3,7 @@
 // data and fails the run (so GitHub emails the owner) without blocking the others.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { type Operator, Plan, PlanData } from '../src/plans/plan.ts'
+import { fetchAirtel, normalizeAirtel } from './operators/airtel.ts'
 import { fetchJio, normalizeJio } from './operators/jio.ts'
 
 const DATA_FILE = new URL('../data/plans.json', import.meta.url)
@@ -11,6 +12,8 @@ const SOURCES: Partial<
   Record<Operator, { fetch: () => Promise<unknown>; normalize: (raw: unknown) => Plan[] }>
 > = {
   jio: { fetch: fetchJio, normalize: normalizeJio },
+  // All 22 circles; if any circle fails, Airtel keeps its last good data (per-circle retries: #8)
+  airtel: { fetch: fetchAirtel, normalize: normalizeAirtel },
 }
 
 const requested = (process.argv.slice(2) as Operator[]).filter(Boolean)
