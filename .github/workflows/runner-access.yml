@@ -1,0 +1,31 @@
+# Issue #2: calls each operator's plan source once from a GitHub-hosted runner and uploads the
+# status codes, timings, plan counts and raw responses as an artifact.
+name: Runner access probe
+
+on:
+  workflow_dispatch:
+  # workflow_dispatch only shows up once this file is on main; the push trigger runs it from the branch.
+  push:
+    branches: [ticket-2-runner-access]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Probe operator endpoints
+        run: node scripts/probe-runner-access.ts
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: runner-access-results
+          path: results/
+          if-no-files-found: error

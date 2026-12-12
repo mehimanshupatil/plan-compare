@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+import { PlanList } from '../plan-list/PlanList.tsx'
+import { plansFor } from '../plans/circle-plans'
+import { loadPlanData } from '../plans/plan-data'
+
+// Validate at build time too: a bad data file fails the build instead of shipping a broken page.
+// The page carries only national plans; each circle's plans load from /plans/<circle>.json.
+const national = plansFor(loadPlanData(), null)
+const checkedAt = Object.values(national.checkedAt).sort()[0]
+---
+
+<Base
+  title="Prepaid plan comparison"
+  description="Every prepaid plan from Jio, Airtel, Vi and BSNL in one place, with price history."
+  checkedAt={checkedAt}
+>
+  <main>
+    <PlanList client:load national={national} />
+  </main>
+</Base>

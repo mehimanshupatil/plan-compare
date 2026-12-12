@@ -1,0 +1,43 @@
+# Fetches the operators reachable from GitHub, validates them and commits data/plans/.
+# The push to main then deploys the site. Scheduling and retries come in #8; BSNL is fetched
+# from the owner's Mac (#7) because GitHub runners can't reach bsnl.co.in.
+name: Fetch plans
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-plans
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # A failing operator keeps its last good data; commit what succeeded, then fail the run.
+      - name: Fetch plans
+        id: fetch
+        continue-on-error: true
+        run: pnpm fetch:plans
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plans
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update plan data"
+          git pull --rebase && git push
+      - name: Fail if an operator failed
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

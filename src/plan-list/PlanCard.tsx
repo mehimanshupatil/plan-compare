@@ -1,0 +1,126 @@
+import {
+  ArrowSquareOutIcon,
+  ChatTextIcon,
+  LightningIcon,
+  PhoneIcon,
+  SparkleIcon,
+} from '@phosphor-icons/react'
+import { costPerDay, costPerGB } from '../plans/filters.ts'
+import * as format from '../plans/format.ts'
+import { OPERATOR_NAMES, type Plan } from '../plans/plan.ts'
+import { OPERATOR_STYLE } from './operator-style.ts'
+
+/** DOM id of a plan's card, so Best picks can jump to it. */
+export const cardId = (planId: string) => `plan-${planId}`
+
+const MAX_APPS = 4
+
+export function PlanCard({ plan: p, best, note }: { plan: Plan; best: boolean; note?: string }) {
+  const operator = OPERATOR_NAMES[p.operator]
+  const apps = p.benefits
+  const tiles = [
+    { label: 'Data', value: format.data(p) },
+    { label: 'Per day', value: format.rate(costPerDay(p)) },
+    { label: 'Per GB', value: format.rate(costPerGB(p)) },
+  ]
+  const facts = [
+    { label: 'Calls', value: format.calls(p), Icon: PhoneIcon },
+    { label: 'SMS', value: format.sms(p), Icon: ChatTextIcon },
+  ]
+  const titleId = `${cardId(p.id)}-title`
+
+  return (
+    <article
+      id={cardId(p.id)}
+      tabIndex={-1}
+      aria-labelledby={titleId}
+      className="flex w-full scroll-mt-40 flex-col rounded-2xl bg-white p-4 ring-1 ring-zinc-200 outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 data-[focused=true]:ring-2 data-[focused=true]:ring-zinc-900 dark:bg-zinc-900 dark:ring-zinc-800 dark:focus-visible:ring-white dark:data-[focused=true]:ring-white"
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span
+          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${OPERATOR_STYLE[p.operator].tag}`}
+        >
+          {operator}
+          {note && <span className="font-normal"> · {note}</span>}
+        </span>
+        {best && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <SparkleIcon weight="fill" size={12} aria-hidden />
+            Lowest cost per day
+          </span>
+        )}
+      </div>
+
+      <h3 id={titleId} className="mt-3 flex items-baseline gap-2">
+        <span className="text-3xl font-bold tracking-tight tabular-nums">
+          {format.price(p.price)}
+        </span>
+        <span className="text-zinc-500">
+          <span className="sr-only">{operator}, </span>
+          {format.validity(p)}
+        </span>
+      </h3>
+
+      <dl className="mt-4 grid grid-cols-3 gap-2">
+        {tiles.map((t) => (
+          <div key={t.label} className="rounded-xl bg-stone-100 px-2 py-1.5 dark:bg-zinc-800/60">
+            <dt className="text-[11px] tracking-wide text-zinc-500 uppercase">{t.label}</dt>
+            <dd
+              className={`text-sm font-semibold tabular-nums ${t.value === format.NONE ? 'text-zinc-400 dark:text-zinc-600' : ''}`}
+            >
+              {t.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <dl className="mt-3 space-y-1 text-sm">
+        {facts.map(({ label, value, Icon }) => (
+          <div key={label} className="flex items-center gap-1.5">
+            <Icon aria-hidden className="text-zinc-400" />
+            <dt className="text-zinc-500">{label}</dt>
+            <dd className="font-medium tabular-nums">{value}</dd>
+          </div>
+        ))}
+        {p.unlimited5G && !p.unlimitedData && (
+          <div className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+            <LightningIcon weight="fill" aria-hidden />
+            <dt className="sr-only">5G</dt>
+            <dd>Unlimited 5G</dd>
+          </div>
+        )}
+      </dl>
+
+      {apps.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-1" aria-label="Included apps">
+          {apps.slice(0, MAX_APPS).map((a) => (
+            <li key={a} className="rounded-md bg-stone-100 px-1.5 py-0.5 text-xs dark:bg-zinc-800">
+              {a}
+            </li>
+          ))}
+          {apps.length > MAX_APPS && (
+            <li
+              className="px-1 py-0.5 text-xs text-zinc-500"
+              title={apps.slice(MAX_APPS).join(', ')}
+            >
+              +{apps.length - MAX_APPS} more
+            </li>
+          )}
+        </ul>
+      )}
+
+      <div className="mt-auto pt-4">
+        <a
+          href={p.rechargeUrl}
+          target="_blank"
+          rel="noopener"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 text-sm font-semibold text-white outline-offset-2 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-white"
+        >
+          Recharge on {operator}
+          <ArrowSquareOutIcon aria-hidden />
+          <span className="sr-only">(opens {operator}'s site)</span>
+        </a>
+      </div>
+    </article>
+  )
+}
