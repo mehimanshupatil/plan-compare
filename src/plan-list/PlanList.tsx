@@ -99,7 +99,7 @@ function Views({ national }: Props) {
         <BestPicks plans={plans} open={open} />
       </Tabs.Panel>
       <Tabs.Panel value="all" className="outline-none">
-        <AllPlans plans={plans} focusId={focusId} onFocused={onFocused} />
+        <AllPlans plans={plans} notes={shown.notes} focusId={focusId} onFocused={onFocused} />
       </Tabs.Panel>
     </Tabs.Root>
   )

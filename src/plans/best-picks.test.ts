@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import data from '../../data/plans.json'
 import { bestPicks, PICK_COLUMNS, PICK_ROWS } from './best-picks.ts'
 import { plan } from './plan.fixture.ts'
-import { PlanData } from './plan.ts'
+import { loadPlanData } from './plan-data.ts'
 
 function cell(plans: Parameters<typeof bestPicks>[0], data: string, validity: string) {
   const found = bestPicks(plans)
@@ -38,7 +37,7 @@ describe('bestPicks', () => {
     expect(cell([plan({ kind: 'addon' })], 'low', '1m').total).toBe(0))
 
   it('places real Jio plans', () => {
-    const { operators } = PlanData.parse(data)
+    const { operators } = loadPlanData()
     const jio = operators.jio?.plans ?? []
     const c = cell(jio, '1.5', '1m')
     expect(c.picks).toHaveLength(1)

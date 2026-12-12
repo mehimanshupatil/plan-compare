@@ -1,4 +1,4 @@
-# Fetches the operators reachable from GitHub, validates them and commits data/plans.json.
+# Fetches the operators reachable from GitHub, validates them and commits data/plans/.
 # The push to main then deploys the site. Scheduling and retries come in #8; BSNL is fetched
 # from the owner's Mac (#7) because GitHub runners can't reach bsnl.co.in.
 name: Fetch plans
@@ -34,10 +34,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/plans.json
+          git add data/plans
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update plan data"
-          git push
+          git pull --rebase && git push
       - name: Fail if an operator failed
         if: steps.fetch.outcome == 'failure'
         run: exit 1

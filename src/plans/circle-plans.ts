@@ -8,6 +8,13 @@ export type CirclePlans = {
   /** When each operator shown was last fetched. */
   checkedAt: Partial<Record<Operator, string>>
   plans: Plan[]
+  /** Where an operator's plans for this circle come from another circle, e.g. BSNL's Maharashtra. */
+  notes: Partial<Record<Operator, string>>
+}
+
+// BSNL doesn't serve Mumbai itself; Mumbai gets the Maharashtra plans that apply there
+const CIRCLE_NOTES: Partial<Record<Circle, Partial<Record<Operator, string>>>> = {
+  mum: { bsnl: 'Maharashtra circle' },
 }
 
 const soldIn = (p: Plan, circle: Circle | null) =>
@@ -17,6 +24,7 @@ const soldIn = (p: Plan, circle: Circle | null) =>
 export function plansFor(data: PlanData, circle: Circle | null): CirclePlans {
   const checkedAt: CirclePlans['checkedAt'] = {}
   const plans: Plan[] = []
+  const notes: CirclePlans['notes'] = {}
   for (const [operator, snapshot] of Object.entries(data.operators) as [
     Operator,
     NonNullable<PlanData['operators'][Operator]>,
@@ -24,7 +32,9 @@ export function plansFor(data: PlanData, circle: Circle | null): CirclePlans {
     const here = snapshot.plans.filter((p) => soldIn(p, circle))
     if (here.length === 0) continue
     checkedAt[operator] = snapshot.checkedAt
+    const note = circle && CIRCLE_NOTES[circle]?.[operator]
+    if (note) notes[operator] = note
     plans.push(...here)
   }
-  return { circle, checkedAt, plans }
+  return { circle, checkedAt, plans, notes }
 }

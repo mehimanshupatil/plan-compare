@@ -4,6 +4,7 @@ import { Drawer } from '@base-ui/react/drawer'
 import { Toggle } from '@base-ui/react/toggle'
 import { FunnelIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useMemo } from 'react'
+import type { CirclePlans } from '../plans/circle-plans.ts'
 import {
   APPS,
   countFilters,
@@ -117,10 +118,13 @@ function FilterSheet({
 
 export function AllPlans({
   plans,
+  notes,
   focusId,
   onFocused,
 }: {
   plans: Plan[]
+  /** Shown next to an operator's name on its cards, e.g. "Maharashtra circle" for BSNL in Mumbai. */
+  notes: CirclePlans['notes']
   /** A plan picked in Best picks: scroll to its card once it's on screen. */
   focusId: string | null
   onFocused: () => void
@@ -264,7 +268,7 @@ export function AllPlans({
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((p) => (
               <li key={p.id} className="flex">
-                <PlanCard plan={p} best={p.id === bestId} />
+                <PlanCard plan={p} best={p.id === bestId} note={notes[p.operator]} />
               </li>
             ))}
           </ul>

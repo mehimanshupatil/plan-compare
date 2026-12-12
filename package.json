@@ -16,7 +16,9 @@
     "test": "vitest run",
     "knip": "knip",
     "fetch:plans": "node pipeline/run.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "fetch:bsnl": "node pipeline/fetch-bsnl.ts",
+    "bsnl:schedule": "node scripts/bsnl-schedule.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

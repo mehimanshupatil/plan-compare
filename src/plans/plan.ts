@@ -39,7 +39,7 @@ export const Plan = z.object({
 })
 export type Plan = z.infer<typeof Plan>
 
-const OperatorSnapshot = z.object({
+export const OperatorSnapshot = z.object({
   /** When the operator was last fetched successfully. */
   checkedAt: z.iso.datetime(),
   plans: z.array(Plan),
@@ -48,3 +48,4 @@ export const PlanData = z.object({
   operators: z.partialRecord(Operator, OperatorSnapshot),
 })
 export type PlanData = z.infer<typeof PlanData>
+export type OperatorSnapshot = z.infer<typeof OperatorSnapshot>

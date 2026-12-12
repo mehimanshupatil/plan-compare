@@ -15,7 +15,7 @@ export const cardId = (planId: string) => `plan-${planId}`
 
 const MAX_APPS = 4
 
-export function PlanCard({ plan: p, best }: { plan: Plan; best: boolean }) {
+export function PlanCard({ plan: p, best, note }: { plan: Plan; best: boolean; note?: string }) {
   const operator = OPERATOR_NAMES[p.operator]
   const apps = p.benefits
   const tiles = [
@@ -41,6 +41,7 @@ export function PlanCard({ plan: p, best }: { plan: Plan; best: boolean }) {
           className={`rounded-full px-2 py-0.5 text-xs font-semibold ${OPERATOR_STYLE[p.operator].tag}`}
         >
           {operator}
+          {note && <span className="font-normal"> · {note}</span>}
         </span>
         {best && (
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
