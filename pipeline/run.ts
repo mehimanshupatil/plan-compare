@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { type Operator, Plan, PlanData } from '../src/plans/plan.ts'
 import { fetchAirtel, normalizeAirtel } from './operators/airtel.ts'
 import { fetchJio, normalizeJio } from './operators/jio.ts'
+import { fetchVi, normalizeVi } from './operators/vi.ts'
 
 const DATA_FILE = new URL('../data/plans.json', import.meta.url)
 
@@ -14,6 +15,8 @@ const SOURCES: Partial<
   jio: { fetch: fetchJio, normalize: normalizeJio },
   // All 22 circles; if any circle fails, Airtel keeps its last good data (per-circle retries: #8)
   airtel: { fetch: fetchAirtel, normalize: normalizeAirtel },
+  // All 23 of Vi's circles (Chennai and the rest of Tamil Nadu are one circle here)
+  vi: { fetch: fetchVi, normalize: normalizeVi },
 }
 
 const requested = (process.argv.slice(2) as Operator[]).filter(Boolean)

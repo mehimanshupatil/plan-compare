@@ -1,11 +1,10 @@
 import { createCipheriv } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { plan } from '../../src/plans/plan.fixture.ts'
 import { Plan } from '../../src/plans/plan.ts'
 import ap from './__fixtures__/airtel/ap.json'
 import dl from './__fixtures__/airtel/dl.json'
 import jk from './__fixtures__/airtel/jk.json'
-import { decryptAirtel, mergeCircles, normalizeAirtel, normalizeAirtelCircle } from './airtel.ts'
+import { decryptAirtel, normalizeAirtel, normalizeAirtelCircle } from './airtel.ts'
 
 // Real decrypted responses for Delhi, Andhra Pradesh and J&K, saved 2026-12-12.
 const delhi = normalizeAirtelCircle(dl, 'dl')
@@ -98,14 +97,4 @@ describe('across circles', () => {
 
   it('gives the same plan the same id on every fetch', () =>
     expect(normalizeAirtel({ dl }).map((p) => p.id)).toEqual(delhi.map((p) => p.id)))
-})
-
-describe('mergeCircles', () => {
-  it('unions circles and categories', () => {
-    const a = plan({ id: 'airtel:1', circles: ['dl'], categories: ['Data'] })
-    const b = plan({ id: 'airtel:1', circles: ['mum'], categories: ['Popular'] })
-    expect(mergeCircles([[a], [b]])).toEqual([
-      { ...a, circles: ['dl', 'mum'], categories: ['Data', 'Popular'] },
-    ])
-  })
 })

@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { CIRCLES, type Circle } from '../../src/plans/circles.ts'
 import type { Plan } from '../../src/plans/plan.ts'
 import { get } from '../http.ts'
+import { mergeCircles } from '../merge.ts'
 import { gigabytes, parseValidityDays } from '../parse.ts'
 
 const RECHARGE_URL = 'https://www.airtel.in/recharge-online'
@@ -191,30 +192,6 @@ export function normalizeAirtelCircle(raw: unknown, circle: Circle): Plan[] {
       else if (!seen.categories.includes(category)) seen.categories.push(category)
     }
   }
-  return [...byId.values()]
-}
-
-/**
- * Plans that are the same in several circles are stored once, listing every circle they're
- * sold in, with every category any circle lists them under.
- */
-export function mergeCircles(perCircle: Plan[][]): Plan[] {
-  const byId = new Map<string, Plan>()
-  for (const plans of perCircle)
-    for (const plan of plans) {
-      const seen = byId.get(plan.id)
-      if (!seen) {
-        byId.set(plan.id, {
-          ...plan,
-          circles: plan.circles === 'all' ? 'all' : [...plan.circles],
-          categories: [...plan.categories],
-        })
-        continue
-      }
-      if (seen.circles !== 'all' && plan.circles !== 'all')
-        for (const c of plan.circles) if (!seen.circles.includes(c)) seen.circles.push(c)
-      for (const c of plan.categories) if (!seen.categories.includes(c)) seen.categories.push(c)
-    }
   return [...byId.values()]
 }
 

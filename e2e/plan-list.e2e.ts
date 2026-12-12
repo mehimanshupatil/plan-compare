@@ -1,6 +1,8 @@
 import { expect, type Page, test } from '@playwright/test'
 
 const cards = (page: Page) => page.getByRole('article')
+/** The circle's own plans have replaced the national ones the page starts with. */
+const circleLoaded = (page: Page) => expect(page.getByText(/Airtel, Vi ·/)).toBeVisible()
 const prices = async (page: Page) =>
   (await cards(page).getByRole('heading').allInnerTexts()).map((t) =>
     Number(t.match(/₹([\d,]+)/)?.[1].replace(/,/g, '')),
@@ -8,6 +10,7 @@ const prices = async (page: Page) =>
 
 test('Best picks loads and hands over to All plans', async ({ page }) => {
   await page.goto('./?circle=dl')
+  await circleLoaded(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How much data, for how long?')
   await page
     .getByRole('button', { name: /^See all \d+ plans with 2 GB\/day, 1 month/ })
@@ -20,6 +23,7 @@ test('Best picks loads and hands over to All plans', async ({ page }) => {
 
 test('a filter narrows the list and the URL keeps it', async ({ page }) => {
   await page.goto('./?circle=dl&view=all')
+  await circleLoaded(page)
   await expect(cards(page).first()).toBeVisible()
   const all = await cards(page).count()
   expect(all).toBeGreaterThan(10)
@@ -36,6 +40,7 @@ test('a filter narrows the list and the URL keeps it', async ({ page }) => {
 
 test('sorting changes the order', async ({ page }) => {
   await page.goto('./?circle=dl&view=all')
+  await circleLoaded(page)
   await expect(cards(page).first()).toBeVisible()
   await page.getByLabel('Sort by').selectOption('price')
   await expect(page).toHaveURL(/sort=price/)
@@ -56,6 +61,7 @@ test('filters that match nothing offer to clear them', async ({ page }) => {
 test('no horizontal scroll', async ({ page }) => {
   for (const view of ['picks', 'all']) {
     await page.goto(`./?circle=dl&view=${view}`)
+    await circleLoaded(page)
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     )
