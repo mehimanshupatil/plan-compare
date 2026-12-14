@@ -19,6 +19,7 @@ import {
 } from '../plans/filters.ts'
 import * as format from '../plans/format.ts'
 import { OPERATOR_NAMES, type Operator, type Plan } from '../plans/plan.ts'
+import type { Compare } from './Compare.tsx'
 import { CHIP, FilterFields } from './FilterFields.tsx'
 import { cardId, PlanCard } from './PlanCard.tsx'
 import { isPresetActive, PRESETS } from './presets.ts'
@@ -121,6 +122,7 @@ export function AllPlans({
   notes,
   focusId,
   onFocused,
+  compare,
 }: {
   plans: Plan[]
   /** Shown next to an operator's name on its cards, e.g. "Maharashtra circle" for BSNL in Mumbai. */
@@ -128,6 +130,7 @@ export function AllPlans({
   /** A plan picked in Best picks: scroll to its card once it's on screen. */
   focusId: string | null
   onFocused: () => void
+  compare: Pick<Compare, 'has' | 'toggle'>
 }) {
   const [filters, setFilters] = useFilters()
   const [sort, setSort] = useSort()
@@ -268,7 +271,13 @@ export function AllPlans({
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((p) => (
               <li key={p.id} className="flex">
-                <PlanCard plan={p} best={p.id === bestId} note={notes[p.operator]} />
+                <PlanCard
+                  plan={p}
+                  best={p.id === bestId}
+                  note={notes[p.operator]}
+                  compared={compare.has(p.id)}
+                  onCompare={() => compare.toggle(p.id)}
+                />
               </li>
             ))}
           </ul>

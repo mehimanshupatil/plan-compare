@@ -1,8 +1,11 @@
+import { Toggle } from '@base-ui/react/toggle'
 import {
   ArrowSquareOutIcon,
   ChatTextIcon,
+  CheckIcon,
   LightningIcon,
   PhoneIcon,
+  PlusIcon,
   SparkleIcon,
 } from '@phosphor-icons/react'
 import { costPerDay, costPerGB } from '../plans/filters.ts'
@@ -15,7 +18,20 @@ export const cardId = (planId: string) => `plan-${planId}`
 
 const MAX_APPS = 4
 
-export function PlanCard({ plan: p, best, note }: { plan: Plan; best: boolean; note?: string }) {
+export function PlanCard({
+  plan: p,
+  best,
+  note,
+  compared,
+  onCompare,
+}: {
+  plan: Plan
+  best: boolean
+  note?: string
+  /** Picked for the comparison. */
+  compared: boolean
+  onCompare: () => void
+}) {
   const operator = OPERATOR_NAMES[p.operator]
   const apps = p.benefits
   const tiles = [
@@ -109,17 +125,30 @@ export function PlanCard({ plan: p, best, note }: { plan: Plan; best: boolean; n
         </ul>
       )}
 
-      <div className="mt-auto pt-4">
+      <div className="mt-auto flex gap-2 pt-4">
         <a
           href={p.rechargeUrl}
           target="_blank"
           rel="noopener"
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 text-sm font-semibold text-white outline-offset-2 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-white"
+          className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 text-sm font-semibold text-white outline-offset-2 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-white"
         >
           Recharge on {operator}
           <ArrowSquareOutIcon aria-hidden />
           <span className="sr-only">(opens {operator}'s site)</span>
         </a>
+        <Toggle
+          pressed={compared}
+          onPressedChange={onCompare}
+          aria-label={`Compare ${format.price(p.price)} ${operator}, ${format.validity(p)}`}
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-zinc-300 px-3 text-sm font-semibold outline-offset-2 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-zinc-900 data-pressed:border-zinc-900 data-pressed:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800 dark:focus-visible:outline-white dark:data-pressed:border-white dark:data-pressed:bg-zinc-800"
+        >
+          {compared ? (
+            <CheckIcon weight="bold" aria-hidden />
+          ) : (
+            <PlusIcon weight="bold" aria-hidden />
+          )}
+          Compare
+        </Toggle>
       </div>
     </article>
   )

@@ -14,6 +14,7 @@ import { OPERATOR_NAMES, type Operator } from '../plans/plan.ts'
 import { AllPlans } from './AllPlans.tsx'
 import { BestPicks, type OpenBox } from './BestPicks.tsx'
 import { CirclePicker } from './CirclePicker.tsx'
+import { CompareDialog, CompareTray, useCompare } from './Compare.tsx'
 import { useCircle, useCirclePlans } from './circle.ts'
 import { useFilters, useSort, useView } from './url-state.ts'
 
@@ -44,6 +45,8 @@ function Views({ national }: Props) {
     ? withFreshness(shown, now)
     : { plans: shown.plans, notices: [], checkedAt: shown.checkedAt }
   const plans = fresh.plans
+  // Until the circle's plans are in, picked circle plans aren't missing, just not loaded yet
+  const compare = useCompare(plans, circle ? query.isSuccess : true)
 
   const [view, setView] = useView()
   const [, setFilters] = useFilters()
@@ -106,8 +109,18 @@ function Views({ national }: Props) {
         <BestPicks plans={plans} open={open} />
       </Tabs.Panel>
       <Tabs.Panel value="all" className="outline-none">
-        <AllPlans plans={plans} notes={shown.notes} focusId={focusId} onFocused={onFocused} />
+        <AllPlans
+          plans={plans}
+          notes={shown.notes}
+          focusId={focusId}
+          onFocused={onFocused}
+          compare={compare}
+        />
       </Tabs.Panel>
+      <CompareTray compare={compare} />
+      {/* Room for the tray, so it never covers the last plans */}
+      {(compare.picked.length > 0 || compare.missing > 0) && <div className="h-24" aria-hidden />}
+      <CompareDialog compare={compare} notes={shown.notes} />
     </Tabs.Root>
   )
 }

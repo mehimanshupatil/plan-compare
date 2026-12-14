@@ -116,3 +116,59 @@ test('plans not checked for over a week are hidden, saying why', async ({ page }
   await expect(page.getByText('No plans to show right now')).toBeVisible()
   await expect(cards(page)).toHaveCount(0)
 })
+
+test.describe('compare', () => {
+  const addButtons = (page: Page) =>
+    page.getByRole('button', { name: /^Compare ₹/, pressed: false })
+  const comparison = (page: Page) => page.getByRole('dialog', { name: /^Compare \d plans?$/ })
+
+  test('picks plans, compares them, and a shared link restores it', async ({ page }) => {
+    await page.goto('./?circle=dl&view=all')
+    await circleLoaded(page)
+    const tray = page.getByRole('region', { name: 'Compare plans' })
+
+    await addButtons(page).first().click()
+    await expect(tray).toContainText('Pick one more to compare')
+    await addButtons(page).first().click()
+    await addButtons(page).first().click()
+    await expect(page).toHaveURL(/compare=/)
+
+    // A fourth is refused, saying why
+    await addButtons(page).first().click()
+    await expect(tray.getByRole('status')).toHaveText(/up to 3 plans/)
+    await expect(page.getByRole('button', { name: /^Compare ₹/, pressed: true })).toHaveCount(3)
+
+    await tray.getByRole('button', { name: 'Compare 3 plans' }).click()
+    const dialog = comparison(page)
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('columnheader')).toHaveCount(3)
+    await expect(dialog.getByRole('rowheader', { name: 'Cost per day' })).toBeVisible()
+
+    // The link alone opens the same comparison
+    const link = page.url()
+    await page.goto('about:blank')
+    await page.goto(link)
+    await expect(comparison(page)).toBeVisible()
+    await expect(comparison(page).getByRole('columnheader')).toHaveCount(3)
+
+    // Removing one keeps the dialog open; Escape closes it, keeping the picks
+    await comparison(page)
+      .getByRole('button', { name: /^Remove/ })
+      .first()
+      .click()
+    await expect(comparison(page).getByRole('columnheader')).toHaveCount(2)
+    await page.keyboard.press('Escape')
+    await expect(comparison(page)).toBeHidden()
+    await expect(page).not.toHaveURL(/comparing/)
+    await expect(page.getByRole('button', { name: /^Compare ₹/, pressed: true })).toHaveCount(2)
+  })
+
+  test('says when a plan in a link is not sold in the circle', async ({ page }) => {
+    await page.goto('./?circle=dl&view=all&compare=airtel:1-00000000')
+    await circleLoaded(page)
+    await expect(page.getByText("1 plan in this link isn't sold in this circle")).toBeVisible()
+    await page.getByRole('button', { name: 'Remove it' }).click()
+    await expect(page).not.toHaveURL(/compare=/)
+    await expect(page.getByRole('region', { name: 'Compare plans' })).toBeHidden()
+  })
+})

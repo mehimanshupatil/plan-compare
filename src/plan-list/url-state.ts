@@ -3,6 +3,7 @@ import {
   parseAsArrayOf,
   parseAsBoolean,
   parseAsInteger,
+  parseAsString,
   parseAsStringLiteral,
   useQueryState,
   useQueryStates,
@@ -42,6 +43,14 @@ export function useFilters(): [Filters, (next: Partial<Filters> | null) => void]
 
 export const useSort = () =>
   useQueryState('sort', parseAsStringLiteral(SORTS.map((s) => s.key)).withDefault('perDay'))
+
+/** Plans picked to compare, by id: ?compare=jio:1007160,airtel:299-02bf6046 */
+export const useCompareIds = () =>
+  useQueryState('compare', parseAsArrayOf(parseAsString).withDefault([]))
+
+/** Whether the comparison is open, so a shared link opens straight to it and Back closes it. */
+export const useCompareOpen = () =>
+  useQueryState('comparing', parseAsBoolean.withDefault(false).withOptions({ history: 'push' }))
 
 /** Switching views is a step people go back from, so it gets its own history entry. */
 export const useView = () =>
