@@ -1,0 +1,102 @@
+---
+// A plan's price over time as a step chart, drawn at build time (no client JS). A change is only
+// known to fall between two checks, so that window is shaded rather than drawn as a date.
+// The line is SVG stretched to the box; labels are HTML, so they stay readable at any width.
+import * as format from '../plans/format'
+import type { PricePoint } from '../plans/plan-pages'
+import { istDate, windowText } from '../plans/timeline'
+
+interface Props {
+  prices: PricePoint[]
+  /** Where the chart ends: today at build, or when the plan was removed. */
+  until: string
+}
+const { prices, until } = Astro.props
+
+const seen = (p: PricePoint) => ('at' in p.since ? p.since.at : p.since.to)
+const t = (iso: string) => new Date(iso).getTime()
+const windows = prices.flatMap((p) => ('from' in p.since ? [p.since] : []))
+
+const times = [...prices.map(seen), ...windows.map((w) => w.from)].map(t)
+const t0 = Math.min(...times, t(until))
+const t1 = Math.max(t(until), ...times, t0 + 1)
+/** Across, as a percentage of the width. */
+const x = (iso: string) => ((t(iso) - t0) / (t1 - t0)) * 100
+const values = prices.map((p) => p.price)
+const lo = Math.min(...values)
+const hi = Math.max(...values)
+/** Down, as a percentage of the height: highest price near the top, lowest near the bottom. */
+const y = (price: number) => (hi === lo ? 50 : 20 + ((hi - price) / (hi - lo)) * 65)
+
+// A step line: flat at each price until the next is seen, then straight up or down
+const path = prices
+  .map((p, i) => {
+    const next = prices[i + 1]
+    const end = next ? x(seen(next)) : 100
+    return i === 0 ? `M${x(seen(p))},${y(p.price)}H${end}` : `V${y(p.price)}H${end}`
+  })
+  .join('')
+const summary = prices
+  .map((p) =>
+    'at' in p.since
+      ? `${format.price(p.price)} from ${istDate(p.since.at)}`
+      : `${format.price(p.price)} from ${windowText(p.since.from, p.since.to)}`,
+  )
+  .join(', ')
+---
+
+<figure>
+  <div role="img" aria-label={`Price history: ${summary}.`} class="relative h-44 text-zinc-900 dark:text-zinc-100">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full" aria-hidden="true">
+      {
+        windows.map((w) => (
+          <rect
+            x={x(w.from)}
+            y="0"
+            width={Math.max(x(w.to) - x(w.from), 0.6)}
+            height="100"
+            class="fill-amber-100 dark:fill-amber-900/40"
+          />
+        ))
+      }
+      <path
+        d={path}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+    {
+      prices.map((p) => (
+        <span
+          class="absolute -translate-y-full pb-1 text-sm font-semibold whitespace-nowrap tabular-nums"
+          style={`left: min(${x(seen(p))}%, calc(100% - 3.5rem)); top: ${y(p.price)}%`}
+          aria-hidden="true"
+        >
+          {format.price(p.price)}
+        </span>
+      ))
+    }
+  </div>
+  <div class="mt-1 flex justify-between border-t border-zinc-300 pt-1 text-xs text-zinc-500 dark:border-zinc-700" aria-hidden="true">
+    <span>{istDate(new Date(t0).toISOString())}</span>
+    <span>{istDate(until)}</span>
+  </div>
+  <figcaption class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+    <ul class="space-y-1">
+      {
+        prices.map((p) => (
+          <li>
+            <strong class="font-semibold text-zinc-900 tabular-nums dark:text-zinc-100">{format.price(p.price)}</strong>{' '}
+            {'at' in p.since
+              ? `since we started checking, ${istDate(p.since.at)}`
+              : `from ${windowText(p.since.from, p.since.to)}`}
+          </li>
+        ))
+      }
+    </ul>
+    {windows.length > 0 && <p class="mt-1">Shaded: the price changed somewhere in this window between two checks.</p>}
+  </figcaption>
+</figure>

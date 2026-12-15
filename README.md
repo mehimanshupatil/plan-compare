@@ -25,6 +25,10 @@ before recharging.
   is removed + added. Rewording isn't a change. One event covers every circle the change was seen
   in, with the previous fetch's date, so `/changes` says "changed between <date> and <date>". A
   circle's first fetch records nothing. `/changes.xml` is the same as an RSS feed.
+- Every plan has a static page, `/<operator>/<price>-<data>-<validity>-<id fingerprint>`, with its
+  circles, price history and recharge link; `/<operator>` lists them. A plan is followed through
+  its changes, so its earlier URLs redirect to the current one, and a removed plan keeps its page
+  with a "discontinued" banner (`src/plans/plan-pages.ts`).
 
 ## Develop
 

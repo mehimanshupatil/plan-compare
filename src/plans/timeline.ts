@@ -25,9 +25,16 @@ export const eventId = (e: ChangeEvent) =>
     .join('-')
     .replace(/[^a-zA-Z0-9-]+/g, '-')
 
-/** "between 1 Dec and 16 Dec 2026": we only know a change happened between two fetches. */
-export const between = (e: ChangeEvent) =>
-  `between ${istDate(e.previousFetchAt)} and ${istDate(e.detectedAt)}`
+/**
+ * "between 1 Dec 2026 and 16 Dec 2026": we only know a change happened between two checks. When
+ * both checks fall on the same day, "on 14 Dec 2026".
+ */
+export function windowText(from: string, to: string): string {
+  const [a, b] = [istDate(from), istDate(to)]
+  return a === b ? `on ${b}` : `between ${a} and ${b}`
+}
+
+export const between = (e: ChangeEvent) => windowText(e.previousFetchAt, e.detectedAt)
 
 /** "Changed between 1 Dec 2026 and 16 Dec 2026", "Added between …" */
 export const whenText = (e: ChangeEvent) =>

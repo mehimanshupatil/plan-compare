@@ -1,0 +1,93 @@
+---
+// /<operator>: every plan the operator sells now, cheapest first, each linking to its page; then
+// the plans it has stopped selling.
+import type { GetStaticPaths } from 'astro'
+import Base from '../../layouts/Base.astro'
+import { CIRCLES } from '../../plans/circles'
+import { costPerDay } from '../../plans/filters'
+import * as format from '../../plans/format'
+import { OPERATOR_NAMES, Operator } from '../../plans/plan'
+import type { PlanRecord } from '../../plans/plan-pages'
+import { loadPlanRecords } from '../../plans/plan-records'
+import { windowText } from '../../plans/timeline'
+
+export const getStaticPaths = (() =>
+  Operator.options.map((operator) => ({ params: { operator } }))) satisfies GetStaticPaths
+
+const operator = Operator.parse(Astro.params.operator)
+const name = OPERATOR_NAMES[operator]
+const base = import.meta.env.BASE_URL
+const records = loadPlanRecords().get(operator) ?? []
+const current = records.filter((r) => !r.removed)
+const removed = records.filter((r) => r.removed)
+const sections = [
+  { key: 'plan', title: 'Plans', items: current.filter((r) => r.plan.kind === 'plan') },
+  { key: 'addon', title: 'Add-on packs', items: current.filter((r) => r.plan.kind === 'addon') },
+  { key: 'removed', title: 'No longer sold', items: removed },
+].filter((s) => s.items.length > 0)
+
+const rateAndWhere = (r: PlanRecord) => {
+  const perDay = costPerDay(r.plan)
+  return [perDay == null ? null : `${format.rate(perDay)}/day`, where(r)]
+    .filter(Boolean)
+    .join(' · ')
+}
+const where = (r: PlanRecord) => {
+  const n = r.circles === 'all' ? CIRCLES.length : r.circles.length
+  return n === CIRCLES.length ? 'Every circle' : `${n} ${n === 1 ? 'circle' : 'circles'}`
+}
+---
+
+<Base
+  title={`${name} prepaid plans`}
+  description={`Every ${name} prepaid plan and add-on pack, cheapest first, with each plan's benefits, circles and price history.`}
+  canonical={`${base}${operator}`}
+>
+  <main class="mx-auto max-w-3xl px-4 pt-8 pb-16">
+    <nav aria-label="Breadcrumb" class="text-sm text-zinc-600 dark:text-zinc-400">
+      <a href={base} class="underline underline-offset-2">All plans</a>
+    </nav>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight">{name} prepaid plans</h1>
+    {
+      records.length === 0 ? (
+        <p class="mt-6 rounded-2xl border border-dashed border-zinc-300 px-4 py-12 text-center dark:border-zinc-700">
+          {name}'s plans aren't available yet.
+        </p>
+      ) : (
+        <p class="mt-1 text-sm text-pretty text-zinc-600 dark:text-zinc-400">
+          {current.length} plans and packs, cheapest first. Prices can differ by circle; open a plan to see where it's sold.
+        </p>
+      )
+    }
+    {
+      sections.map((s) => (
+        <section aria-labelledby={`s-${s.key}`} class="mt-8">
+          <h2 id={`s-${s.key}`} class="mb-2 text-lg font-semibold">
+            {s.title} <span class="font-normal text-zinc-500">({s.items.length})</span>
+          </h2>
+          <ul class="divide-y divide-zinc-200 overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900 dark:ring-zinc-800">
+            {s.items.map((r) => (
+              <li>
+                <a
+                  href={`${base}${operator}/${r.slug}`}
+                  class="grid min-h-14 grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5 px-4 py-2.5 hover:bg-stone-100 sm:grid-cols-[5rem_minmax(0,1fr)_auto] dark:hover:bg-zinc-800"
+                >
+                  <span class="font-semibold tabular-nums">{format.price(r.plan.price)}</span>
+                  <span class="text-sm">
+                    {[format.validity(r.plan), format.data(r.plan)].filter((x) => x !== format.NONE).join(' · ') ||
+                      r.plan.validityText}
+                  </span>
+                  <span class="col-start-2 text-xs text-zinc-500 tabular-nums sm:col-start-auto sm:text-right">
+                    {r.removed
+                      ? `Removed ${windowText(r.removed.from, r.removed.to)}`
+                      : rateAndWhere(r)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</Base>

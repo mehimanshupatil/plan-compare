@@ -11,6 +11,7 @@ import {
 import { costPerDay, costPerGB } from '../plans/filters.ts'
 import * as format from '../plans/format.ts'
 import { OPERATOR_NAMES, type Plan } from '../plans/plan.ts'
+import { planPath } from '../plans/plan-pages.ts'
 import { OPERATOR_STYLE } from './operator-style.ts'
 
 /** DOM id of a plan's card, so Best picks can jump to it. */
@@ -67,14 +68,20 @@ export function PlanCard({
         )}
       </div>
 
-      <h3 id={titleId} className="mt-3 flex items-baseline gap-2">
-        <span className="text-3xl font-bold tracking-tight tabular-nums">
-          {format.price(p.price)}
-        </span>
-        <span className="text-zinc-500">
-          <span className="sr-only">{operator}, </span>
-          {format.validity(p)}
-        </span>
+      <h3 id={titleId} className="mt-3">
+        {/* The plan's own page: benefits, circles and price history */}
+        <a
+          href={planPath(import.meta.env.BASE_URL, p)}
+          className="group flex items-baseline gap-2 rounded-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white"
+        >
+          <span className="text-3xl font-bold tracking-tight tabular-nums underline-offset-4 group-hover:underline">
+            {format.price(p.price)}
+          </span>
+          <span className="text-zinc-500">
+            <span className="sr-only">{operator}, </span>
+            {format.validity(p)}
+          </span>
+        </a>
       </h3>
 
       <dl className="mt-4 grid grid-cols-3 gap-1.5">

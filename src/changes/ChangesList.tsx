@@ -16,6 +16,7 @@ import {
   priceChange,
 } from '../plans/history.ts'
 import { OPERATOR_NAMES, Operator } from '../plans/plan.ts'
+import { planPath } from '../plans/plan-pages.ts'
 import {
   between,
   circlesText,
@@ -109,10 +110,15 @@ function EventCard({ event: e }: { event: ChangeEvent }) {
         <span className="text-xs text-zinc-500">{circlesText(e.circles)}</span>
       </div>
       <h3 className="mt-2 text-lg font-semibold tabular-nums">
-        {priceMoved && e.before
-          ? priceChange(e.before.price, plan.price)
-          : format.price(plan.price)}
-        <span className="ml-2 text-sm font-normal text-zinc-500">{planSummary(plan)}</span>
+        <a
+          href={planPath(import.meta.env.BASE_URL, { ...plan, operator: e.operator })}
+          className="underline-offset-4 hover:underline"
+        >
+          {priceMoved && e.before
+            ? priceChange(e.before.price, plan.price)
+            : format.price(plan.price)}
+          <span className="ml-2 text-sm font-normal text-zinc-500">{planSummary(plan)}</span>
+        </a>
       </h3>
       {e.before && e.after && <FactChanges before={e.before} after={e.after} />}
       <p className="mt-2 text-sm text-zinc-500">{whenText(e)}</p>
@@ -141,10 +147,13 @@ function ReplacedCard({ removed, added }: { removed: ChangeEvent; added: ChangeE
           {format.price(was.price)}
         </span>
         <ArrowRightIcon aria-hidden className="self-center text-zinc-400" size={16} />
-        <span>
+        <a
+          href={planPath(import.meta.env.BASE_URL, { ...now, operator: added.operator })}
+          className="underline-offset-4 hover:underline"
+        >
           <span className="sr-only">, added </span>
           {format.price(now.price)}
-        </span>
+        </a>
         <span className="text-sm font-normal text-zinc-500">{planSummary(now)}</span>
       </h3>
       <FactChanges before={was} after={now} />

@@ -7,8 +7,10 @@ interface Props {
   description: string
   /** Oldest "checked" time across the operators shown, for the footer. */
   checkedAt?: string
+  /** The page's own URL path, for search engines. */
+  canonical?: string
 }
-const { title, description, checkedAt } = Astro.props
+const { title, description, checkedAt, canonical } = Astro.props
 const base = import.meta.env.BASE_URL
 ---
 
@@ -20,6 +22,7 @@ const base = import.meta.env.BASE_URL
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
+    {canonical && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
     <link rel="alternate" type="application/rss+xml" title="Prepaid plan changes" href={`${base}changes.xml`} />
   </head>
   <body class="min-h-dvh bg-stone-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
