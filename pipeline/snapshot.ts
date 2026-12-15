@@ -9,7 +9,7 @@ const circleOrder = new Map<string, number>(CIRCLES.map((c, i) => [c.key, i]))
 const rank = (key: string) => circleOrder.get(key) ?? -1
 
 /** Circles in their usual order; null when none are left. */
-function ordered(circles: Circle[]): Plan['circles'] | null {
+export function ordered(circles: Circle[]): Plan['circles'] | null {
   const [first, ...rest] = circles.toSorted((a, b) => rank(a) - rank(b))
   return first ? [first, ...rest] : null
 }

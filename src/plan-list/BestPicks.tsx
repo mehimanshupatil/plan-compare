@@ -30,13 +30,13 @@ function Cell({ cell, open }: { cell: PickCell; open: OpenBox }) {
                 type="button"
                 onClick={() => open(cell, p.id)}
                 aria-label={`${operator} ${format.price(p.price)}, ${format.validity(p)}, ${format.rate(costPerDay(p))} a day${best ? ', lowest cost per day here' : ''}. Show plan`}
-                className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm outline-offset-1 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white ${best ? 'bg-emerald-50 ring-1 ring-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:ring-emerald-800 dark:hover:bg-emerald-950' : 'hover:bg-stone-100 dark:hover:bg-zinc-800'}`}
+                className={`flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 text-left text-sm outline-offset-1 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white ${best ? 'bg-emerald-50 ring-1 ring-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:ring-emerald-800 dark:hover:bg-emerald-950' : 'hover:bg-stone-100 dark:hover:bg-zinc-800'}`}
               >
                 <span
                   className={`size-2 shrink-0 rounded-full ${OPERATOR_STYLE[p.operator].dot}`}
                   aria-hidden
                 />
-                <span className="w-12 shrink-0 text-xs">{operator}</span>
+                <span className="w-10 shrink-0 text-xs">{operator}</span>
                 <span className="font-semibold tabular-nums">{format.price(p.price)}</span>
                 <span className="ml-auto text-xs text-zinc-500 tabular-nums">
                   {format.rate(costPerDay(p))}/day
@@ -89,7 +89,7 @@ export function BestPicks({ plans, open }: { plans: Plan[]; open: OpenBox }) {
       </p>
 
       {/* Phones: one validity at a time, data levels stacked */}
-      <Tabs.Root defaultValue={PICK_COLUMNS[0].key} className="md:hidden">
+      <Tabs.Root defaultValue={PICK_COLUMNS[0].key} className="xl:hidden">
         <div className="sticky top-0 z-20 -mx-4 bg-stone-50/90 px-4 py-2 backdrop-blur dark:bg-zinc-950/90">
           <Tabs.List
             aria-label="Validity"
@@ -122,12 +122,12 @@ export function BestPicks({ plans, open }: { plans: Plan[]; open: OpenBox }) {
       </Tabs.Root>
 
       {/* Wider screens: the whole grid */}
-      <div className="hidden overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200 md:block dark:bg-zinc-900 dark:ring-zinc-800">
+      <div className="hidden overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200 xl:block dark:bg-zinc-900 dark:ring-zinc-800">
         <table className="w-full table-fixed border-collapse">
           <caption className="sr-only">Best value plans by data per day and validity</caption>
           <thead>
             <tr>
-              <td className="w-36 border-b border-zinc-200 dark:border-zinc-800" />
+              <td className="w-32 border-b border-zinc-200 dark:border-zinc-800" />
               {PICK_COLUMNS.map((c) => (
                 <th
                   key={c.key}
