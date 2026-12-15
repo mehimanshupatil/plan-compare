@@ -77,9 +77,12 @@ export function PlanCard({
         </span>
       </h3>
 
-      <dl className="mt-4 grid grid-cols-3 gap-2">
+      <dl className="mt-4 grid grid-cols-3 gap-1.5">
         {tiles.map((t) => (
-          <div key={t.label} className="rounded-xl bg-stone-100 px-2 py-1.5 dark:bg-zinc-800/60">
+          <div
+            key={t.label}
+            className="min-w-0 rounded-xl bg-stone-100 px-1.5 py-1.5 dark:bg-zinc-800/60"
+          >
             <dt className="text-[11px] tracking-wide text-zinc-500 uppercase">{t.label}</dt>
             <dd
               className={`text-sm font-semibold tabular-nums ${t.value === format.NONE ? 'text-zinc-400 dark:text-zinc-600' : ''}`}

@@ -13,12 +13,18 @@ before recharging.
 - The **Fetch plans** workflow runs the pipeline on GitHub for Jio, Airtel and Vi and commits
   their files; the push to `main` then deploys the site.
 - BSNL can't be reached from GitHub's runners, so it's fetched from the owner's Mac (below) and
-  only `data/plans/bsnl.json` is committed from there.
+  only its plans and history are committed from there.
 - Plans are fetched circle by circle on the 1st and 16th. The workflow runs daily at 06:00 IST
   and retries only circles whose fetch failed (on most days, nothing). A failing circle keeps its
   last good data and fails the run, naming it, so you get an email.
 - The site works out freshness in the visitor's browser from each circle's last fetch: prices are
   marked "may be out of date" once a scheduled fetch is missed, and hidden a week after that.
+- Each fetch is compared with the circle's previous one, and what changed is appended to
+  `data/history/<operator>.json`. A plan is matched by its id, then by everything it gives except
+  the price (Airtel, Vi and BSNL have no plan ids, so theirs change with the price); anything else
+  is removed + added. Rewording isn't a change. One event covers every circle the change was seen
+  in, with the previous fetch's date, so `/changes` says "changed between <date> and <date>". A
+  circle's first fetch records nothing. `/changes.xml` is the same as an RSS feed.
 
 ## Develop
 
@@ -36,7 +42,8 @@ Node 24 runs the pipeline's TypeScript directly; there is no build step for it.
 
 `pnpm fetch:bsnl` fetches the BSNL circles that are due (every circle and tab on the 1st and
 16th, about 3 minutes; on other days only circles that failed; `--all` for everything), validates
-them and writes `data/plans/bsnl.json`. On `main` it then commits only that file, pulls with rebase
+them and writes `data/plans/bsnl.json` and `data/history/bsnl.json`. On `main` it then commits only
+those files, pulls with rebase
 and pushes, which deploys the site. A circle that fails keeps its last good data and fails the job;
 the rebase conflicting stops it before pushing; on any other branch it only writes the file. Add
 `--no-push` to commit without pushing.

@@ -1,9 +1,12 @@
-// Fetch an operator's circles that are due, validate each, and write data/plans/<operator>.json.
+// Fetch an operator's circles that are due, validate each, and write data/plans/<operator>.json
+// and what changed to data/history/<operator>.json.
 // Shared by the GitHub cron (pipeline/run.ts) and the Mac's BSNL job (pipeline/fetch-bsnl.ts).
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { isDue } from '../src/plans/freshness.ts'
+import { History } from '../src/plans/history.ts'
 import { type Operator, OperatorSnapshot, Plan } from '../src/plans/plan.ts'
+import { appendEvents, scopeEvents } from './history.ts'
 import { AIRTEL_SCOPES } from './operators/airtel.ts'
 import { BSNL_SCOPES } from './operators/bsnl.ts'
 import { JIO_SCOPES } from './operators/jio.ts'
@@ -24,7 +27,10 @@ export const SOURCES: Record<Operator, Source> = {
   bsnl: { scopes: BSNL_SCOPES, from: 'mac' },
 }
 
-export type Outcome = { scope: string; plans?: number; error?: unknown }
+export type Outcome = { scope: string; plans?: number; changes?: number; error?: unknown }
+
+/** An operator's data and its history, saved together so they never disagree. */
+export type OperatorState = { snapshot: OperatorSnapshot | undefined; history: History }
 
 /**
  * Fetches each due scope (or every scope with `all`) in turn. A scope that fails, or gives no or
@@ -32,15 +38,17 @@ export type Outcome = { scope: string; plans?: number; error?: unknown }
  * `save` is called after every success, so a crash part-way loses nothing already fetched.
  */
 export async function fetchDue(
-  snapshot: OperatorSnapshot | undefined,
+  state: OperatorState,
   scopes: ScopeFetch[],
   options: {
     all?: boolean
     now: Date
     pauseMs?: number
-    save: (snapshot: OperatorSnapshot) => void
+    save: (state: OperatorState) => void
   },
 ): Promise<Outcome[]> {
+  let { snapshot, history } = state
+  const runStart = new Date().toISOString()
   const due = options.all
     ? scopes
     : scopes.filter((s) => s.covers.some((c) => isDue(snapshot?.fetchedAt[c], options.now)))
@@ -51,9 +59,12 @@ export async function fetchDue(
     try {
       const plans = (await scope.fetch()).map((p) => Plan.parse(p))
       if (plans.length === 0) throw new Error('no plans')
-      snapshot = replaceScope(snapshot, scope.covers, plans, new Date().toISOString())
-      options.save(snapshot)
-      outcomes.push({ scope: name, plans: plans.length })
+      const fetchedAt = new Date().toISOString()
+      const events = scopeEvents(snapshot, scope.covers, plans, fetchedAt)
+      history = appendEvents(history, events, runStart)
+      snapshot = replaceScope(snapshot, scope.covers, plans, fetchedAt)
+      options.save({ snapshot, history })
+      outcomes.push({ scope: name, plans: plans.length, changes: events.length })
     } catch (error) {
       outcomes.push({ scope: name, error })
     }
@@ -64,11 +75,23 @@ export async function fetchDue(
 export const dataFile = (operator: Operator) =>
   new URL(`../data/plans/${operator}.json`, import.meta.url)
 
-function readSnapshot(operator: Operator): OperatorSnapshot | undefined {
-  const file = dataFile(operator)
-  return existsSync(file)
-    ? OperatorSnapshot.parse(JSON.parse(readFileSync(file, 'utf8')))
-    : undefined
+export const historyFile = (operator: Operator) =>
+  new URL(`../data/history/${operator}.json`, import.meta.url)
+
+const readJson = (file: URL) =>
+  existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined
+function writeJson(file: URL, value: unknown) {
+  mkdirSync(new URL('.', file), { recursive: true })
+  writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+}
+
+function readState(operator: Operator): OperatorState {
+  const snapshot = readJson(dataFile(operator))
+  const history = readJson(historyFile(operator))
+  return {
+    snapshot: snapshot && OperatorSnapshot.parse(snapshot),
+    history: history ? History.parse(history) : { events: [] },
+  }
 }
 
 /** Fetches the operator's due circles into its data file, logging each, and returns failures. */
@@ -76,14 +99,17 @@ export async function updateOperator(
   operator: Operator,
   options: { all?: boolean; now?: Date } = {},
 ): Promise<Outcome[]> {
-  const outcomes = await fetchDue(readSnapshot(operator), SOURCES[operator].scopes, {
+  const outcomes = await fetchDue(readState(operator), SOURCES[operator].scopes, {
     all: options.all,
     now: options.now ?? new Date(),
-    save: (s) => writeFileSync(dataFile(operator), `${JSON.stringify(s, null, 2)}\n`),
+    save: ({ snapshot, history }) => {
+      writeJson(dataFile(operator), snapshot)
+      writeJson(historyFile(operator), history)
+    },
   })
   if (outcomes.length === 0) console.log(`${operator}: nothing due`)
   for (const o of outcomes)
     if (o.error) console.error(`${operator}/${o.scope}: FAILED, keeping last good data.`, o.error)
-    else console.log(`${operator}/${o.scope}: ${o.plans} plans`)
+    else console.log(`${operator}/${o.scope}: ${o.plans} plans, ${o.changes} changes`)
   return outcomes.filter((o) => o.error)
 }

@@ -172,3 +172,25 @@ test.describe('compare', () => {
     await expect(page.getByRole('region', { name: 'Compare plans' })).toBeHidden()
   })
 })
+
+test.describe('changes', () => {
+  test('the page explains dates and is linked from every page', async ({ page }) => {
+    await page.goto('./?circle=dl')
+    await page
+      .getByRole('navigation', { name: 'Site' })
+      .getByRole('link', { name: 'What changed' })
+      .click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What changed')
+    await expect(page.getByText(/between two checks, not the exact day/)).toBeVisible()
+    // Until the first scheduled run finds something, it says so
+    await expect(page.getByText(/No changes yet|Found on/).first()).toBeVisible()
+  })
+
+  test('the feed is RSS', async ({ request }) => {
+    const res = await request.get('./changes.xml')
+    expect(res.ok()).toBe(true)
+    const xml = await res.text()
+    expect(xml).toMatch(/^<\?xml [^>]+\?><rss version="2.0">/)
+    expect(xml).toContain('<title>Prepaid plan changes</title>')
+  })
+})

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { History } from '../src/plans/history.ts'
 import { plan } from '../src/plans/plan.fixture.ts'
 import type { OperatorSnapshot, Plan, Scope } from '../src/plans/plan.ts'
 import type { ScopeFetch } from './source.ts'
@@ -31,15 +32,17 @@ async function run(
   all = false,
 ) {
   let saved = snapshot
-  const outcomes = await fetchDue(snapshot, scopes, {
+  let history: History = { events: [] }
+  const outcomes = await fetchDue({ snapshot, history }, scopes, {
     now,
     all,
     pauseMs: 0,
     save: (s) => {
-      saved = s
+      saved = s.snapshot
+      history = s.history
     },
   })
-  return { outcomes, saved }
+  return { outcomes, saved, history }
 }
 
 const before: OperatorSnapshot = {
@@ -53,8 +56,8 @@ describe('fetchDue', () => {
     const kl = scope(['kl'], [airtel('new-kl', 'kl')])
     const { outcomes, saved } = await run(before, [dl, kl], FIRST)
     expect(outcomes).toEqual([
-      { scope: 'dl', plans: 1 },
-      { scope: 'kl', plans: 1 },
+      { scope: 'dl', plans: 1, changes: 0 },
+      { scope: 'kl', plans: 1, changes: 0 },
     ])
     expect(saved?.plans.map((p) => p.id)).toEqual(['airtel:new-dl', 'airtel:new-kl'])
   })
@@ -87,7 +90,7 @@ describe('fetchDue', () => {
     const dl = scope(['dl'], [airtel('new-dl', 'dl')])
     const kl = scope(['kl'], [airtel('new-kl', 'kl')])
     const { outcomes } = await run(afterFirst, [dl, kl], SECOND)
-    expect(outcomes).toEqual([{ scope: 'dl', plans: 1 }])
+    expect(outcomes).toEqual([{ scope: 'dl', plans: 1, changes: 0 }])
     expect(kl.calls).toHaveLength(0)
   })
 
@@ -102,6 +105,36 @@ describe('fetchDue', () => {
     const fresh = { fetchedAt: { dl: FIRST.toISOString() }, plans: [] }
     const dl = scope(['dl'], [airtel('new-dl', 'dl')])
     expect((await run(fresh, [dl], SECOND, true)).outcomes).toHaveLength(1)
+  })
+
+  it('logs one event per change across circles, and none for a first fetch', async () => {
+    // A price change in both circles (same benefits), and a plan new to a never-fetched circle
+    const hiked = (c: 'dl' | 'kl') =>
+      plan({ id: 'airtel:349-x', price: 349, operator: 'airtel', circles: [c] })
+    const was = (c: 'dl' | 'kl') =>
+      plan({ id: 'airtel:299-x', price: 299, operator: 'airtel', circles: [c] })
+    const start: OperatorSnapshot = {
+      fetchedAt: { dl: LAST_RUN, kl: LAST_RUN },
+      plans: [{ ...was('dl'), circles: ['dl', 'kl'] }],
+    }
+    const { history } = await run(
+      start,
+      [
+        scope(['dl'], [hiked('dl')]),
+        scope(['kl'], [hiked('kl')]),
+        scope(['mum'], [airtel('first', 'mum')]),
+      ],
+      FIRST,
+    )
+    expect(history.events).toHaveLength(1)
+    expect(history.events[0]).toMatchObject({
+      type: 'changed',
+      circles: ['dl', 'kl'],
+      previousFetchAt: LAST_RUN,
+      before: { price: 299 },
+      after: { price: 349 },
+    })
+    expect(history.events[0]).not.toHaveProperty('before.circles')
   })
 
   it('fetches a circle covering two when either is due', async () => {
