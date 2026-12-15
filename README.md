@@ -29,6 +29,9 @@ before recharging.
   circles, price history and recharge link; `/<operator>` lists them. A plan is followed through
   its changes, so its earlier URLs redirect to the current one, and a removed plan keeps its page
   with a "discontinued" banner (`src/plans/plan-pages.ts`).
+- Each circle's file carries its plans' recent changes and the plans it no longer sells. The list
+  badges a plan "New" or "₹299 → ₹349" for 30 days after the change was found (worked out in the
+  browser, like freshness), and "Removed plans" in the filters brings back removed plans.
 
 ## Develop
 

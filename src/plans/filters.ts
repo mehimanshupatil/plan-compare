@@ -84,6 +84,8 @@ export type Filters = {
   unlimited5G: boolean
   /** Plans with calls, or add-on packs that ride on one. Never both: they don't compare. */
   kind: Plan['kind']
+  /** Also list plans no longer sold, marked as removed. Not a narrowing filter. */
+  removed: boolean
 }
 
 export const NO_FILTERS: Filters = {
@@ -96,6 +98,7 @@ export const NO_FILTERS: Filters = {
   unlimitedCalls: false,
   unlimited5G: false,
   kind: 'plan',
+  removed: false,
 }
 
 const anyOf = <K extends string>(buckets: readonly Bucket<K>[], keys: K[], p: Plan) =>

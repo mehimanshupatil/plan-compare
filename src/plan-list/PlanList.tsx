@@ -7,7 +7,12 @@ import dayjs from 'dayjs'
 import { NuqsAdapter } from 'nuqs/adapters/react'
 import { useCallback, useEffect, useState } from 'react'
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary'
-import { type CirclePlans, type Notice, withFreshness } from '../plans/circle-plans.ts'
+import {
+  type CirclePlans,
+  type Notice,
+  recentChanges,
+  withFreshness,
+} from '../plans/circle-plans.ts'
 import { circleName } from '../plans/circles.ts'
 import { NO_FILTERS } from '../plans/filters.ts'
 import { OPERATOR_NAMES, type Operator } from '../plans/plan.ts'
@@ -45,6 +50,10 @@ function Views({ national }: Props) {
     ? withFreshness(shown, now)
     : { plans: shown.plans, notices: [], checkedAt: shown.checkedAt }
   const plans = fresh.plans
+  // Badges last 30 days from when a change was found, so they too are worked out in the browser
+  const changes = now ? recentChanges(shown.changes, now) : {}
+  const operatorsShown = new Set(plans.map((p) => p.operator))
+  const removed = shown.removed.filter((p) => operatorsShown.has(p.operator))
   // Until the circle's plans are in, picked circle plans aren't missing, just not loaded yet
   const compare = useCompare(plans, circle ? query.isSuccess : true)
 
@@ -115,6 +124,8 @@ function Views({ national }: Props) {
           focusId={focusId}
           onFocused={onFocused}
           compare={compare}
+          changes={changes}
+          removed={removed}
         />
       </Tabs.Panel>
       <CompareTray compare={compare} />

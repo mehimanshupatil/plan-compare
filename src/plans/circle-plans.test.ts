@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { plansFor, withFreshness } from './circle-plans.ts'
+import { plansFor, recentChanges, withFreshness } from './circle-plans.ts'
+import type { ChangeEvent } from './history.ts'
 import { plan } from './plan.fixture.ts'
 
 const data = {
@@ -72,5 +73,62 @@ describe('withFreshness', () => {
     const fresh = withFreshness(plansFor(data, 'ap'), new Date('2026-12-13T00:00:00Z'))
     expect(fresh.notices).toEqual([])
     expect(fresh.plans).toHaveLength(2)
+  })
+})
+
+describe('changes and removed plans', () => {
+  const { circles: _, ...facts } = plan({ id: 'airtel:dl', operator: 'airtel', price: 299 })
+  const at = (detectedAt: string) => ({ detectedAt, previousFetchAt: '2026-12-01T00:40:00.000Z' })
+  const now = new Date('2026-12-20T00:00:00Z')
+  const events: ChangeEvent[] = [
+    {
+      type: 'changed',
+      operator: 'airtel',
+      circles: ['dl'],
+      ...at('2026-12-16T00:41:00.000Z'),
+      before: { ...facts, price: 249 },
+      after: facts,
+    },
+    {
+      type: 'removed',
+      operator: 'airtel',
+      circles: ['dl', 'kl'],
+      ...at('2026-12-16T00:41:00.000Z'),
+      before: { ...facts, id: 'airtel:gone', price: 155 },
+    },
+    {
+      type: 'added',
+      operator: 'airtel',
+      circles: ['ap'],
+      ...at('2026-12-16T00:41:00.000Z'),
+      after: { ...facts, id: 'airtel:ap' },
+    },
+  ]
+
+  it('gives a circle its plans’ price changes and the plans it no longer sells', () => {
+    const dl = plansFor(data, 'dl', events, now)
+    expect(dl.changes).toEqual({
+      'airtel:dl': { type: 'price', oldPrice: 249, ...at('2026-12-16T00:41:00.000Z') },
+    })
+    expect(dl.removed.map((p) => [p.id, p.price, p.removed.to])).toEqual([
+      ['airtel:gone', 155, '2026-12-16T00:41:00.000Z'],
+    ])
+    expect(plansFor(data, 'ap', events, now).changes['airtel:ap']?.type).toBe('added')
+    expect(plansFor(data, 'mum', events, now).removed).toEqual([])
+  })
+
+  it('leaves out a removed plan that is sold here again', () => {
+    const back = events.map((e) =>
+      e.type === 'removed' && e.before ? { ...e, before: { ...e.before, id: 'airtel:dl' } } : e,
+    )
+    expect(plansFor(data, 'dl', back, now).removed).toEqual([])
+  })
+
+  it('shows badges for 30 days from when a change was found', () => {
+    const { changes } = plansFor(data, 'dl', events, now)
+    expect(Object.keys(recentChanges(changes, new Date('2027-01-15T00:00:00Z')))).toEqual([
+      'airtel:dl',
+    ])
+    expect(recentChanges(changes, new Date('2027-01-16T01:00:00Z'))).toEqual({})
   })
 })
