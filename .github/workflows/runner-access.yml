@@ -4,9 +4,6 @@ name: Runner access probe
 
 on:
   workflow_dispatch:
-  # workflow_dispatch only shows up once this file is on main; the push trigger runs it from the branch.
-  push:
-    branches: [ticket-2-runner-access]
 
 permissions:
   contents: read

@@ -5,8 +5,7 @@ import { defineConfig } from 'astro/config'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mehimanshupatil.github.io',
-  base: '/plan-compare',
+  site: 'https://telecom-plans.himanshupatil.dev',
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
 })

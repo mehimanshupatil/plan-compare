@@ -6,7 +6,7 @@ export default defineConfig({
   testMatch: '*.e2e.ts',
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4329/plan-compare/' },
+  use: { baseURL: 'http://localhost:4329/' },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
     {
@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm preview --port 4329 --ignore-lock',
-    url: 'http://localhost:4329/plan-compare/',
+    url: 'http://localhost:4329/',
     reuseExistingServer: !process.env.CI,
   },
 })

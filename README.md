@@ -24,7 +24,7 @@ before recharging.
 
 ```sh
 pnpm install
-pnpm dev            # site at http://localhost:4321/plan-compare/
+pnpm dev            # site at http://localhost:4321/
 pnpm fetch:plans    # fetch due circles of Jio, Airtel and Vi (--all: every circle; or name one: vi)
 pnpm test           # normaliser tests against saved real responses
 pnpm lint && pnpm check && pnpm knip
