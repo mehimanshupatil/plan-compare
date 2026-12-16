@@ -198,15 +198,22 @@ export function PlanCard({ plan: p, best, note, compared, onCompare, change, rem
           </a>
         </div>
       ) : (
-        <div className="mt-auto flex gap-2 pt-4">
+        <div className="@container mt-auto flex gap-2 pt-4">
           <a
             href={p.rechargeUrl}
             target="_blank"
             rel="noopener"
-            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 text-sm font-semibold text-white outline-offset-2 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-white"
+            className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3 text-sm font-semibold whitespace-nowrap text-white outline-offset-2 hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-white"
           >
-            Recharge on {operator}
-            <ArrowSquareOutIcon aria-hidden />
+            {/* The operator is on the card's tag; a narrow card shows just "Recharge" */}
+            <span>
+              Recharge
+              <span className="sr-only @min-[18rem]:not-sr-only @min-[18rem]:whitespace-nowrap">
+                {' '}
+                on {operator}
+              </span>
+            </span>
+            <ArrowSquareOutIcon aria-hidden className="shrink-0" />
             <span className="sr-only">(opens {operator}'s site)</span>
           </a>
           <Toggle

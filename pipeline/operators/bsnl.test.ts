@@ -57,6 +57,25 @@ describe('normalizeBsnlCircle', () => {
     expect(find(1499)?.circles).toEqual(['mh']) // "Not Applicable for Mumbai."
   })
 
+  it('reads a validity of 0 as none, as BSNL sends for its talktime packs', () => {
+    const talktime = { ...rows[0], TAB_NAME: 'TRAI_MANDATED_PACKS', DENOMINATION: 10, VALIDITY: 0 }
+    const [plan] = normalizeBsnlCircle([talktime], 'ap')
+    expect(plan).toMatchObject({ validityDays: null, validityText: '' })
+    expect(() => Plan.parse(plan)).not.toThrow()
+  })
+
+  it('leaves out first recharge coupons, which only a new SIM can buy', () => {
+    const frc = {
+      ...rows[0],
+      DENOMINATION: 1,
+      HEADER_TEXT: 'FRC ONLY',
+      DESCRIPTION: 'This is FRC Plan only.Unlimited voice calls.',
+    }
+    const plans = normalizeBsnlCircle([...rows, frc], 'ap')
+    expect(plans).toHaveLength(rows.length)
+    expect(plans.find((p) => p.price === 1)).toBeUndefined()
+  })
+
   it('keeps other circles to themselves', () =>
     expect(normalizeBsnlCircle(rows, 'ka')[0].circles).toEqual(['ka']))
 
