@@ -69,7 +69,7 @@ const where = (r: PlanRecord) => {
             {s.items.map((r) => (
               <li>
                 <a
-                  href={`${base}${operator}/${r.slug}`}
+                  href={`${base}${operator}/${r.slug}/`}
                   class="grid min-h-14 grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5 px-4 py-2.5 hover:bg-stone-100 sm:grid-cols-[5rem_minmax(0,1fr)_auto] dark:hover:bg-zinc-800"
                 >
                   <span class="font-semibold tabular-nums">{format.price(r.plan.price)}</span>

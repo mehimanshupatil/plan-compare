@@ -23,15 +23,17 @@ before recharging.
   `data/history/<operator>.json`. A plan is matched by its id, then by everything it gives except
   the price (Airtel, Vi and BSNL have no plan ids, so theirs change with the price); anything else
   is removed + added. Rewording isn't a change. One event covers every circle the change was seen
-  in, with the previous fetch's date, so `/changes` says "changed between <date> and <date>". A
+  in, with the previous fetch's date, so `/changes/` says "changed between <date> and <date>". A
   circle's first fetch records nothing. `/changes.xml` is the same as an RSS feed.
-- Every plan has a static page, `/<operator>/<price>-<data>-<validity>-<id fingerprint>`, with its
-  circles, price history and recharge link; `/<operator>` lists them. A plan is followed through
+- Every plan has a static page, `/<operator>/<price>-<data>-<validity>-<id fingerprint>/`, with
+  its circles, price history and recharge link; `/<operator>/` lists them. A plan is followed through
   its changes, so its earlier URLs redirect to the current one, and a removed plan keeps its page
   with a "discontinued" banner (`src/plans/plan-pages.ts`).
 - Each circle's file carries its plans' recent changes and the plans it no longer sells. The list
   badges a plan "New" or "₹299 → ₹349" for 30 days after the change was found (worked out in the
   browser, like freshness), and "Removed plans" in the filters brings back removed plans.
+- Up to 3 plans can be picked to compare side by side; the picks and the open comparison live in
+  the URL, so a comparison can be shared.
 
 ## Develop
 
@@ -39,7 +41,8 @@ before recharging.
 pnpm install
 pnpm dev            # site at http://localhost:4321/
 pnpm fetch:plans    # fetch due circles of Jio, Airtel and Vi (--all: every circle; or name one: vi)
-pnpm test           # normaliser tests against saved real responses
+pnpm test           # unit tests; normalisers run against saved real responses
+pnpm build && pnpm e2e   # Playwright on a phone and a desktop viewport
 pnpm lint && pnpm check && pnpm knip
 ```
 
@@ -49,11 +52,10 @@ Node 24 runs the pipeline's TypeScript directly; there is no build step for it.
 
 `pnpm fetch:bsnl` fetches the BSNL circles that are due (every circle and tab on the 1st and
 16th, about 3 minutes; on other days only circles that failed; `--all` for everything), validates
-them and writes `data/plans/bsnl.json` and `data/history/bsnl.json`. On `main` it then commits only
-those files, pulls with rebase
-and pushes, which deploys the site. A circle that fails keeps its last good data and fails the job;
-the rebase conflicting stops it before pushing; on any other branch it only writes the file. Add
-`--no-push` to commit without pushing.
+them and writes `data/plans/bsnl.json` and `data/history/bsnl.json`. On `main` it then commits
+only those files, pulls with rebase and pushes, which deploys the site. A circle that fails keeps
+its last good data and fails the job; the rebase conflicting stops it before pushing; on any other
+branch it only writes the files. Add `--no-push` to commit without pushing.
 
 To run it daily at 10:00 (a sleeping Mac runs it on the next wake):
 

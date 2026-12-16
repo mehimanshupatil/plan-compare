@@ -32,7 +32,7 @@ const { record, redirectTo } = Astro.props
 const base = import.meta.env.BASE_URL
 const p = record.plan
 const operator = OPERATOR_NAMES[record.operator]
-const canonical = `${base}${record.operator}/${record.slug}`
+const canonical = `${base}${record.operator}/${record.slug}/`
 const summary = [format.data(p), format.validity(p)].filter((s) => s !== format.NONE).join(', ')
 const title = `${operator} ₹${p.price} prepaid plan${summary ? `: ${summary}` : ''}`
 const circleCount = record.circles === 'all' ? CIRCLES.length : record.circles.length
@@ -60,13 +60,13 @@ const until = record.removed?.to ?? new Date().toISOString()
       <head>
         <meta charset="utf-8" />
         <title>{title}</title>
-        <meta http-equiv="refresh" content={`0; url=${base}${record.operator}/${redirectTo}`} />
+        <meta http-equiv="refresh" content={`0; url=${base}${record.operator}/${redirectTo}/`} />
         <link rel="canonical" href={new URL(canonical, Astro.site)} />
         <meta name="robots" content="noindex" />
       </head>
       <body>
         <p>
-          This plan has changed. <a href={`${base}${record.operator}/${redirectTo}`}>See it now</a>.
+          This plan has changed. <a href={`${base}${record.operator}/${redirectTo}/`}>See it now</a>.
         </p>
       </body>
     </html>
@@ -76,7 +76,7 @@ const until = record.removed?.to ?? new Date().toISOString()
         <nav aria-label="Breadcrumb" class="text-sm text-zinc-600 dark:text-zinc-400">
           <a href={base} class="underline underline-offset-2">All plans</a>
           <span aria-hidden="true"> / </span>
-          <a href={`${base}${record.operator}`} class="underline underline-offset-2">{operator} plans</a>
+          <a href={`${base}${record.operator}/`} class="underline underline-offset-2">{operator} plans</a>
         </nav>
 
         {record.removed && (

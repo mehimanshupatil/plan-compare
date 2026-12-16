@@ -33,9 +33,9 @@ export function planSlug(p: PlanFacts): string {
   return `${p.price}-${data}-${validity}-${fingerprint(p.id)}`
 }
 
-/** /airtel/349-1.5gb-day-28d-k3x9a2, under the site's base. */
+/** /airtel/349-1.5gb-day-28d-k3x9a2/, under the site's base. */
 export const planPath = (base: string, p: PlanFacts & { operator: Operator }) =>
-  `${base}${p.operator}/${planSlug(p)}`
+  `${base}${p.operator}/${planSlug(p)}/`
 
 /** A known window: a change happened after `from` (the previous check) and by `to`. */
 type Window = { from: string; to: string }

@@ -8,6 +8,7 @@ export function gigabytes(text: string): number | null {
   return m[2].toUpperCase() === 'MB' ? n / 1024 : n
 }
 
+/** "28 Days", "3 Years" → days; null for hours or no validity. */
 export function parseValidityDays(text: string): number | null {
   const t = text.toLowerCase()
   // A calendar month runs to the same date next month; 30 days is the fair comparison.

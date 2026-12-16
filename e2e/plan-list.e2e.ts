@@ -204,7 +204,7 @@ test.describe('plan pages', () => {
       ((await card.getByRole('heading').textContent()) ?? '').match(/₹[\d,]+/)?.[0] ?? ''
     await card.getByRole('heading').getByRole('link').click()
 
-    await expect(page).toHaveURL(/\/(jio|airtel|vi|bsnl)\/\d+-[\w.-]+$/)
+    await expect(page).toHaveURL(/\/(jio|airtel|vi|bsnl)\/\d+-[\w.-]+\/$/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(price)
     await expect(page.getByRole('heading', { name: 'Price history' })).toBeVisible()
     await expect(page.getByRole('img', { name: /^Price history: / })).toBeAttached()
@@ -216,7 +216,7 @@ test.describe('plan pages', () => {
   })
 
   test('an operator page lists its plans, each linking to its page', async ({ page }) => {
-    await page.goto('./airtel')
+    await page.goto('./airtel/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Airtel prepaid plans')
     const links = page.getByRole('main').getByRole('list').first().getByRole('link')
     expect(await links.count()).toBeGreaterThan(20)

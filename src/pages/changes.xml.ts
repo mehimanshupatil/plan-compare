@@ -18,7 +18,7 @@ export const GET: APIRoute = (context) => {
       .map((e) => ({
         title: eventTitle(e),
         description: `${circlesText(e.circles)}. ${whenText(e)}.`,
-        link: `${base}changes#${eventId(e)}`,
+        link: `${base}changes/#${eventId(e)}`,
         pubDate: new Date(e.detectedAt),
         customData: `<guid isPermaLink="false">${eventId(e)}</guid>`,
       })),
