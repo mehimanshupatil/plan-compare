@@ -124,6 +124,7 @@ const BsnlRow = z.object({
   DATA_XML_VALUE: lenientText,
   DATA_PLAN_VALUE: lenientText,
   DESCRIPTION: lenientText,
+  HEADER_TEXT: lenientText,
   VOUCHER_TYPE: lenientText,
   TALKVALUE: z.coerce.number().default(0),
 })
@@ -156,8 +157,13 @@ export function parseBsnlData(
 }
 
 function toPlan(row: BsnlRow, circles: [Circle, ...Circle[]]): Plan {
+  // A number is days; 0 means none (talktime packs), which reads better as nothing than "0 days"
   const validityText =
-    typeof row.VALIDITY === 'number' ? `${row.VALIDITY} days` : (row.VALIDITY ?? '').trim()
+    typeof row.VALIDITY === 'number'
+      ? row.VALIDITY
+        ? `${row.VALIDITY} days`
+        : ''
+      : (row.VALIDITY ?? '').trim()
   const validityDays = parseValidityDays(validityText)
   const dataText = row.DATA_XML_VALUE || row.DATA_PLAN_VALUE
   const calls = /unlimited/i.test(row.VOICE_XML_VALUE)
@@ -199,12 +205,18 @@ function toPlan(row: BsnlRow, circles: [Circle, ...Circle[]]): Plan {
   }
 }
 
+const isFirstRechargeOnly = (row: BsnlRow) =>
+  /\bFRC\b/i.test(row.HEADER_TEXT) || /\bFRC plan only\b/i.test(row.DESCRIPTION)
+
 /** One BSNL circle's rows → its plans, each once, with every tab it's listed under. */
 export function normalizeBsnlCircle(rows: unknown[], circle: Circle): Plan[] {
   const byId = new Map<string, Plan>()
   for (const raw of rows) {
     const row = BsnlRow.parse(raw)
     if (!(row.TAB_NAME in TABS)) continue
+    // A first recharge coupon ("FRC ONLY") works only on a new SIM: as cheap as ₹1, it would top
+    // every list while most visitors can't buy it
+    if (isFirstRechargeOnly(row)) continue
     const mumbaiToo = circle === 'mh' && !/not applicable for mumbai/i.test(row.DESCRIPTION)
     const plan = toPlan(row, mumbaiToo ? ['mh', 'mum'] : [circle])
     const seen = byId.get(plan.id)

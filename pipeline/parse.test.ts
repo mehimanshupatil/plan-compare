@@ -17,6 +17,7 @@ describe('parseValidityDays', () => {
     ['84 days', 84],
     ['Calendar Month', 30],
     ['3 Years', 1095],
+    ['0 days', null],
     ['1 Hour', null],
     ['Active Plan', null],
     ['', null],

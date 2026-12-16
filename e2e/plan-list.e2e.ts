@@ -112,7 +112,7 @@ test('plans not checked for over a week are hidden, saying why', async ({ page }
   // Far enough ahead that every operator has missed a week of fetches, whatever the data's dates
   await page.clock.setFixedTime(new Date('2100-01-10T00:00:00Z'))
   await page.goto('./?circle=kl&view=all')
-  await expect(page.getByText(/Jio, Airtel and Vi plans are hidden/)).toBeVisible()
+  await expect(page.getByText(/Jio, Airtel, Vi and BSNL plans are hidden/)).toBeVisible()
   await expect(page.getByText('No plans to show right now')).toBeVisible()
   await expect(cards(page)).toHaveCount(0)
 })
