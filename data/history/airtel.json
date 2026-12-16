@@ -1,0 +1,53 @@
+{
+  "events": [
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "as",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "hp",
+        "jk",
+        "ka",
+        "kl",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "ne",
+        "od",
+        "pb",
+        "rj",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2026-12-16T09:39:36.542Z",
+      "previousFetchAt": "2026-12-12T15:16:31.004Z",
+      "after": {
+        "id": "airtel:29-68d3d3d6",
+        "operator": "airtel",
+        "price": 29,
+        "validityDays": 30,
+        "validityText": "30 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": 0.48828125,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    }
+  ]
+}
