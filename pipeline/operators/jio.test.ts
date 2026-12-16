@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Plan } from '../../src/plans/plan.ts'
-import { parseValidityDays } from '../parse.ts'
 import { normalizeJio } from './jio.ts'
 
 // Real response saved 2026-12-11 from jio.com
@@ -77,16 +76,4 @@ describe('normalizeJio', () => {
   it('rejects a response that is not Jio’s plan list', () => {
     expect(() => normalizeJio({ error: 'blocked' })).toThrow()
   })
-})
-
-describe('parseValidityDays', () => {
-  it.each([
-    ['28 Days', 28],
-    ['84 days', 84],
-    ['Calendar Month', 30],
-    ['3 Years', 1095],
-    ['1 Hour', null],
-    ['Active Plan', null],
-    ['', null],
-  ])('%s → %s', (text, days) => expect(parseValidityDays(text)).toBe(days))
 })

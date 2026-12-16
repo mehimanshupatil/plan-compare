@@ -24,6 +24,7 @@ const filterParsers = {
   unlimitedCalls: parseAsBoolean.withDefault(false),
   unlimited5G: parseAsBoolean.withDefault(false),
   kind: parseAsStringLiteral(['plan', 'addon'] as const).withDefault('plan'),
+  removed: parseAsBoolean.withDefault(false),
 }
 
 // Short, readable keys: ?op=jio,airtel&validity=1m&data=2&5g=true

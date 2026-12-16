@@ -1,0 +1,151 @@
+---
+// /<operator>/<plan>: one plan's benefits, circles, price history and recharge link. A plan's
+// earlier URLs (before a change) redirect here; a removed plan keeps its page with a banner.
+import type { GetStaticPaths } from 'astro'
+import Base from '../../layouts/Base.astro'
+import PriceChart from '../../plan-page/PriceChart.astro'
+import { CIRCLES, circleName } from '../../plans/circles'
+import { costPerDay, costPerGB } from '../../plans/filters'
+import * as format from '../../plans/format'
+import { OPERATOR_NAMES } from '../../plans/plan'
+import type { PlanRecord } from '../../plans/plan-pages'
+import { loadPlanRecords } from '../../plans/plan-records'
+import { windowText } from '../../plans/timeline'
+
+export const getStaticPaths = (() =>
+  [...loadPlanRecords().entries()].flatMap(([operator, records]) =>
+    records.flatMap((record) => [
+      { params: { operator, slug: record.slug }, props: { record, redirectTo: null } },
+      ...record.aliases.map((slug) => ({
+        params: { operator, slug },
+        props: { record, redirectTo: record.slug },
+      })),
+    ]),
+  )) satisfies GetStaticPaths
+
+interface Props {
+  record: PlanRecord
+  /** Set on an earlier URL of the plan: the page only sends visitors on. */
+  redirectTo: string | null
+}
+const { record, redirectTo } = Astro.props
+const base = import.meta.env.BASE_URL
+const p = record.plan
+const operator = OPERATOR_NAMES[record.operator]
+const canonical = `${base}${record.operator}/${record.slug}/`
+const summary = [format.data(p), format.validity(p)].filter((s) => s !== format.NONE).join(', ')
+const title = `${operator} ₹${p.price} prepaid plan${summary ? `: ${summary}` : ''}`
+const circleCount = record.circles === 'all' ? CIRCLES.length : record.circles.length
+const where = record.removed
+  ? `Discontinued ${windowText(record.removed.from, record.removed.to)}.`
+  : `Sold in ${circleCount === CIRCLES.length ? 'every circle' : `${circleCount} ${circleCount === 1 ? 'circle' : 'circles'}`}; see its price history.`
+const calls = p.calls ? `, ${format.calls(p).toLowerCase()} calls` : ''
+const description = `${operator} ₹${p.price} prepaid ${p.kind === 'addon' ? 'add-on' : 'plan'}${summary ? ` with ${summary}` : ''}${calls}. ${where}`
+
+const facts = [
+  { label: 'Data', value: format.data(p) },
+  { label: 'Validity', value: format.validity(p) },
+  { label: 'Cost per day', value: format.rate(costPerDay(p)) },
+  { label: 'Cost per GB', value: format.rate(costPerGB(p)) },
+  { label: 'Calls', value: format.calls(p) },
+  { label: 'SMS', value: format.sms(p) },
+  { label: 'Unlimited 5G', value: p.unlimited5G ? 'Yes' : 'No' },
+]
+const until = record.removed?.to ?? new Date().toISOString()
+---
+
+{
+  redirectTo ? (
+    <html lang="en-IN">
+      <head>
+        <meta charset="utf-8" />
+        <title>{title}</title>
+        <meta http-equiv="refresh" content={`0; url=${base}${record.operator}/${redirectTo}/`} />
+        <link rel="canonical" href={new URL(canonical, Astro.site)} />
+        <meta name="robots" content="noindex" />
+      </head>
+      <body>
+        <p>
+          This plan has changed. <a href={`${base}${record.operator}/${redirectTo}/`}>See it now</a>.
+        </p>
+      </body>
+    </html>
+  ) : (
+    <Base title={title} description={description} canonical={canonical}>
+      <main class="mx-auto max-w-3xl px-4 pt-8 pb-16">
+        <nav aria-label="Breadcrumb" class="text-sm text-zinc-600 dark:text-zinc-400">
+          <a href={base} class="underline underline-offset-2">All plans</a>
+          <span aria-hidden="true"> / </span>
+          <a href={`${base}${record.operator}/`} class="underline underline-offset-2">{operator} plans</a>
+        </nav>
+
+        {record.removed && (
+          <p class="mt-4 rounded-xl bg-zinc-200/70 px-3 py-2 text-sm text-pretty dark:bg-zinc-800">
+            <strong class="font-semibold">Discontinued.</strong> {operator} stopped selling this plan {windowText(record.removed.from, record.removed.to)}. It's kept here for reference.
+          </p>
+        )}
+
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-balance">
+          {operator} {format.price(p.price)}
+          <span class="block text-lg font-normal text-zinc-600 sm:inline sm:text-xl dark:text-zinc-400">
+            {summary}
+          </span>
+        </h1>
+
+        <dl class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {
+            facts.map((f) => (
+              <div class="min-w-0 rounded-xl bg-white px-3 py-2 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+                <dt class="text-xs text-zinc-500">{f.label}</dt>
+                <dd class="font-semibold tabular-nums">{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        {p.benefits.length > 0 && (
+          <section aria-labelledby="extras" class="mt-6">
+            <h2 id="extras" class="text-lg font-semibold">Apps and extras</h2>
+            <ul class="mt-2 flex flex-wrap gap-1.5">
+              {p.benefits.map((b) => (
+                <li class="rounded-md bg-stone-200/70 px-2 py-0.5 text-sm dark:bg-zinc-800">{b}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby="circles" class="mt-6">
+          <h2 id="circles" class="text-lg font-semibold">
+            {record.removed ? 'Where it was sold' : 'Where it’s sold'}
+          </h2>
+          <p class="mt-1 text-sm text-pretty text-zinc-700 dark:text-zinc-300">
+            {record.circles === 'all' || circleCount === CIRCLES.length
+              ? 'Every circle.'
+              : `${record.circles.map(circleName).join(', ')}.`}
+          </p>
+        </section>
+
+        <section aria-labelledby="history" class="mt-6">
+          <h2 id="history" class="text-lg font-semibold">Price history</h2>
+          <div class="mt-2 rounded-2xl bg-white p-3 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+            <PriceChart prices={record.prices} until={until} />
+          </div>
+        </section>
+
+        {!record.removed && (
+          <a
+            href={p.rechargeUrl}
+            target="_blank"
+            rel="noopener"
+            class="mt-8 flex min-h-12 items-center justify-center rounded-xl bg-zinc-900 font-semibold text-white hover:bg-zinc-700 sm:inline-flex sm:px-6 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+          >
+            Recharge on {operator}'s site
+          </a>
+        )}
+        <p class="mt-3 text-sm text-pretty text-zinc-500">
+          Prices can differ by circle and change at any time. Confirm on {operator}'s site before you recharge.
+        </p>
+      </main>
+    </Base>
+  )
+}

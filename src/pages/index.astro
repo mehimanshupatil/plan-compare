@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro'
 import { PlanList } from '../plan-list/PlanList.tsx'
 import { plansFor } from '../plans/circle-plans'
+import { loadHistory } from '../plans/history-data'
 import { loadPlanData } from '../plans/plan-data'
 
 // Validate at build time too: a bad data file fails the build instead of shipping a broken page.
 // The page carries only national plans; each circle's plans load from /plans/<circle>.json.
-const national = plansFor(loadPlanData(), null)
+const national = plansFor(loadPlanData(), null, loadHistory())
 const checkedAt = Object.values(national.checkedAt).sort()[0]
 ---
 

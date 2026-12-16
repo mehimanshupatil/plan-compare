@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ChangeEvent, PlanFacts } from './history.ts'
 import { plan } from './plan.fixture.ts'
-import { between, circlesText, eventTitle, istDay, timeline } from './timeline.ts'
+import { between, circlesText, eventTitle, istDay, timeline, windowText } from './timeline.ts'
 
 const facts = (over: Partial<PlanFacts> = {}): PlanFacts => {
   const { circles: _, ...rest } = plan(over)
@@ -66,5 +66,13 @@ describe('wording', () => {
       after: facts({ price: 349, dataPerDayGB: 1.5 }),
     })
     expect(eventTitle(e)).toBe('Airtel ₹299 → ₹349, +17% (28 days · 1.5 GB/day)')
+  })
+})
+
+describe('windowText', () => {
+  it('names the day when both checks fall on it', () => {
+    expect(windowText('2026-12-14T00:40:00.000Z', '2026-12-14T04:00:00.000Z')).toBe(
+      'on 14 Dec 2026',
+    )
   })
 })

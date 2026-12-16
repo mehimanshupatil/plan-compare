@@ -3,10 +3,11 @@
 import type { Operator, Plan } from './plan.ts'
 
 /** Rupees per day of validity; null when a pack has no validity of its own. */
-export const costPerDay = (p: Plan) => (p.validityDays ? p.price / p.validityDays : null)
+export const costPerDay = (p: Omit<Plan, 'circles'>) =>
+  p.validityDays ? p.price / p.validityDays : null
 
 /** Rupees per GB over the whole validity; null when data is unlimited or absent. */
-export const costPerGB = (p: Plan) =>
+export const costPerGB = (p: Omit<Plan, 'circles'>) =>
   !p.unlimitedData && p.totalDataGB ? p.price / p.totalDataGB : null
 
 type Bucket<K extends string> = { key: K; label: string; hint: string; test: (p: Plan) => boolean }
@@ -83,6 +84,8 @@ export type Filters = {
   unlimited5G: boolean
   /** Plans with calls, or add-on packs that ride on one. Never both: they don't compare. */
   kind: Plan['kind']
+  /** Also list plans no longer sold, marked as removed. Not a narrowing filter. */
+  removed: boolean
 }
 
 export const NO_FILTERS: Filters = {
@@ -95,6 +98,7 @@ export const NO_FILTERS: Filters = {
   unlimitedCalls: false,
   unlimited5G: false,
   kind: 'plan',
+  removed: false,
 }
 
 const anyOf = <K extends string>(buckets: readonly Bucket<K>[], keys: K[], p: Plan) =>

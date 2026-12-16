@@ -198,6 +198,13 @@ export function FilterFields(props: Props) {
           onChange={(v) => setFilters({ unlimited5G: v })}
         />
       </Group>
+      <Group title="Also show">
+        <SwitchRow
+          label="Removed plans"
+          checked={filters.removed}
+          onChange={(v) => setFilters({ removed: v })}
+        />
+      </Group>
     </div>
   )
 }

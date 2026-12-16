@@ -4,7 +4,7 @@ import { Drawer } from '@base-ui/react/drawer'
 import { Toggle } from '@base-ui/react/toggle'
 import { FunnelIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useMemo } from 'react'
-import type { CirclePlans } from '../plans/circle-plans.ts'
+import type { CirclePlans, RemovedPlan } from '../plans/circle-plans.ts'
 import {
   APPS,
   countFilters,
@@ -57,6 +57,7 @@ function activeFilters(f: Filters): { label: string; remove: Partial<Filters> }[
     ...f.apps.map((a) => ({ label: label(APPS, a), remove: { apps: without(f.apps, a) } })),
     ...(f.unlimitedCalls ? [{ label: 'Unlimited calls', remove: { unlimitedCalls: false } }] : []),
     ...(f.unlimited5G ? [{ label: 'Unlimited 5G', remove: { unlimited5G: false } }] : []),
+    ...(f.removed ? [{ label: 'Removed plans shown', remove: { removed: false } }] : []),
   ]
 }
 
@@ -123,8 +124,14 @@ export function AllPlans({
   focusId,
   onFocused,
   compare,
+  changes,
+  removed,
 }: {
   plans: Plan[]
+  /** Recent changes by plan id, for badges. */
+  changes: CirclePlans['changes']
+  /** Plans no longer sold here, listed when the toggle is on. */
+  removed: RemovedPlan[]
   /** Shown next to an operator's name on its cards, e.g. "Maharashtra circle" for BSNL in Mumbai. */
   notes: CirclePlans['notes']
   /** A plan picked in Best picks: scroll to its card once it's on screen. */
@@ -141,15 +148,18 @@ export function AllPlans({
     return [Math.min(...prices), Math.max(...prices)]
   }, [plans, filters.kind])
 
+  const removedById = useMemo(() => new Map(removed.map((p) => [p.id, p.removed])), [removed])
   const list = useMemo(
     () =>
       sortPlans(
-        plans.filter((p) => matches(p, filters)),
+        [...plans, ...(filters.removed ? removed : [])].filter((p) => matches(p, filters)),
         sort,
       ),
-    [plans, filters, sort],
+    [plans, removed, filters, sort],
   )
-  const bestId = list.length > 1 ? sortPlans(list, 'perDay')[0].id : null
+  const current = list.filter((p) => !removedById.has(p.id))
+  const bestId = current.length > 1 ? sortPlans(current, 'perDay')[0].id : null
+  const removedShown = list.length - current.length
   const active = activeFilters(filters)
   const clear = () => setFilters({ ...NO_FILTERS, kind: filters.kind })
 
@@ -230,7 +240,8 @@ export function AllPlans({
 
         <div className="flex flex-wrap items-center gap-2 py-2">
           <p className="mr-auto text-sm font-medium" aria-live="polite">
-            {list.length} {filters.kind === 'addon' ? 'add-on packs' : 'plans'}
+            {current.length} {filters.kind === 'addon' ? 'add-on packs' : 'plans'}
+            {removedShown > 0 && `, ${removedShown} removed`}
           </p>
           <label className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
             Sort by
@@ -277,6 +288,8 @@ export function AllPlans({
                   note={notes[p.operator]}
                   compared={compare.has(p.id)}
                   onCompare={() => compare.toggle(p.id)}
+                  change={changes[p.id]}
+                  removed={removedById.get(p.id)}
                 />
               </li>
             ))}
