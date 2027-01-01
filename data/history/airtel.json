@@ -48,6 +48,744 @@
         "kind": "addon",
         "rechargeUrl": "https://www.airtel.in/recharge-online"
       }
+    },
+    {
+      "type": "changed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "ka"
+      ],
+      "detectedAt": "2027-01-01T07:30:51.012Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:279-8eee5221",
+        "operator": "airtel",
+        "price": 279,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Aha Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      },
+      "after": {
+        "id": "airtel:300-6743631c",
+        "operator": "airtel",
+        "price": 300,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Aha Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:161-2c1f4dda",
+        "operator": "airtel",
+        "price": 161,
+        "validityDays": 30,
+        "validityText": "30 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": 12,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:22-f7b04250",
+        "operator": "airtel",
+        "price": 22,
+        "validityDays": 1,
+        "validityText": "1 Day",
+        "dataPerDayGB": null,
+        "totalDataGB": 1,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:33-034d1519",
+        "operator": "airtel",
+        "price": 33,
+        "validityDays": 1,
+        "validityText": "1 Day",
+        "dataPerDayGB": null,
+        "totalDataGB": 2,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:361-023f9025",
+        "operator": "airtel",
+        "price": 361,
+        "validityDays": 30,
+        "validityText": "30 days",
+        "dataPerDayGB": null,
+        "totalDataGB": 50,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:39-4085f43e",
+        "operator": "airtel",
+        "price": 39,
+        "validityDays": 3,
+        "validityText": "3 Days",
+        "dataPerDayGB": 3,
+        "totalDataGB": 9,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:49-245caf8c",
+        "operator": "airtel",
+        "price": 49,
+        "validityDays": 1,
+        "validityText": "1 Day",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:77-fc970148",
+        "operator": "airtel",
+        "price": 77,
+        "validityDays": 7,
+        "validityText": "7 days",
+        "dataPerDayGB": null,
+        "totalDataGB": 5,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "before": {
+        "id": "airtel:99-6d8d7bb7",
+        "operator": "airtel",
+        "price": 99,
+        "validityDays": 2,
+        "validityText": "2 days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:39-226c882f",
+        "operator": "airtel",
+        "price": 39,
+        "validityDays": 2,
+        "validityText": "2 Days",
+        "dataPerDayGB": 3,
+        "totalDataGB": 6,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:33-33556a34",
+        "operator": "airtel",
+        "price": 33,
+        "validityDays": 1,
+        "validityText": "1 Day",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Unlimited Data"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:49-f8ca4152",
+        "operator": "airtel",
+        "price": 49,
+        "validityDays": 2,
+        "validityText": "2 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Unlimited Data"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:99-a741dcdc",
+        "operator": "airtel",
+        "price": 99,
+        "validityDays": 5,
+        "validityText": "5 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Unlimited Data"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "mp"
+      ],
+      "detectedAt": "2027-01-01T07:30:56.535Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:201-f618c6ae",
+        "operator": "airtel",
+        "price": 201,
+        "validityDays": 10,
+        "validityText": "10 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Unlimited Data"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "airtel",
+      "circles": [
+        "ap",
+        "as",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "hp",
+        "jk",
+        "ka",
+        "kl",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "ne",
+        "od",
+        "pb",
+        "rj",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:31:14.861Z",
+      "previousFetchAt": "2026-12-16T09:38:57.485Z",
+      "after": {
+        "id": "airtel:95-d28039f7",
+        "operator": "airtel",
+        "price": 95,
+        "validityDays": 28,
+        "validityText": "28 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": 3,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "JioHotstar Mobile"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "airtel",
+      "circles": [
+        "as",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "hp",
+        "jk",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "ne",
+        "od",
+        "rj",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:31:14.861Z",
+      "previousFetchAt": "2026-12-16T09:38:59.516Z",
+      "before": {
+        "id": "airtel:279-7e6b1e18",
+        "operator": "airtel",
+        "price": 279,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "SonyLIV + 18 OTTs as part of Airtel Xstream Play Subscription"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      },
+      "after": {
+        "id": "airtel:300-11781712",
+        "operator": "airtel",
+        "price": 300,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "SonyLIV + 18 OTTs as part of Airtel Xstream Play Subscription"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "airtel",
+      "circles": [
+        "kl"
+      ],
+      "detectedAt": "2027-01-01T07:30:52.931Z",
+      "previousFetchAt": "2026-12-16T09:39:14.563Z",
+      "before": {
+        "id": "airtel:279-09a03beb",
+        "operator": "airtel",
+        "price": 279,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Manorama max + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      },
+      "after": {
+        "id": "airtel:300-7f7b0041",
+        "operator": "airtel",
+        "price": 300,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Manorama max + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "airtel",
+      "circles": [
+        "pb"
+      ],
+      "detectedAt": "2027-01-01T07:31:05.730Z",
+      "previousFetchAt": "2026-12-16T09:39:27.302Z",
+      "before": {
+        "id": "airtel:279-4e9eddee",
+        "operator": "airtel",
+        "price": 279,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Chaupal Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      },
+      "after": {
+        "id": "airtel:300-b722d588",
+        "operator": "airtel",
+        "price": 300,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "Chaupal Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "airtel",
+      "circles": [
+        "tn"
+      ],
+      "detectedAt": "2027-01-01T07:31:09.381Z",
+      "previousFetchAt": "2026-12-16T09:39:31.026Z",
+      "before": {
+        "id": "airtel:279-2a4afc18",
+        "operator": "airtel",
+        "price": 279,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "SunNXT Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      },
+      "after": {
+        "id": "airtel:300-fb3665ce",
+        "operator": "airtel",
+        "price": 300,
+        "validityDays": 30,
+        "validityText": "1 Month",
+        "dataPerDayGB": null,
+        "totalDataGB": 30,
+        "unlimitedData": false,
+        "unlimited5G": false,
+        "calls": null,
+        "sms": null,
+        "benefits": [
+          "Netflix Basic",
+          "JioHotstar Super",
+          "Zee5 Premium",
+          "SunNXT Premium + 18 OTTs on Airtel Xstream Play"
+        ],
+        "categories": [
+          "Data"
+        ],
+        "kind": "addon",
+        "rechargeUrl": "https://www.airtel.in/recharge-online"
+      }
     }
   ]
 }

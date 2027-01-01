@@ -1,3 +1,549 @@
 {
-  "events": []
+  "events": [
+    {
+      "type": "changed",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "br",
+        "dl",
+        "ka",
+        "mp",
+        "rj"
+      ],
+      "detectedAt": "2027-01-01T07:33:03.201Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "before": {
+        "id": "vi:3749-0d55c8b5",
+        "operator": "vi",
+        "price": 3749,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      },
+      "after": {
+        "id": "vi:3999-ce01be7f",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "br",
+        "ka",
+        "mp",
+        "rj"
+      ],
+      "detectedAt": "2027-01-01T07:33:03.201Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "before": {
+        "id": "vi:3999-73e84d5c",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": 2,
+        "totalDataGB": 730,
+        "unlimitedData": false,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Amazon Prime Lite",
+          "JioHotstar",
+          "Unlimited night data (12–6 am)",
+          "Weekend data rollover"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "br",
+        "ka",
+        "mp",
+        "rj"
+      ],
+      "detectedAt": "2027-01-01T07:33:03.201Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "before": {
+        "id": "vi:4999-8cd6edb9",
+        "operator": "vi",
+        "price": 4999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": 2,
+        "totalDataGB": 730,
+        "unlimitedData": false,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Vi Movies & TV Super",
+          "ZEE5",
+          "Sony LIV",
+          "JioHotstar",
+          "Amazon Prime Lite",
+          "Unlimited night data (12–6 am)",
+          "Weekend data rollover"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "as",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "hp",
+        "jk",
+        "ka",
+        "kl",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "ne",
+        "od",
+        "pb",
+        "rj",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:33:06.883Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "after": {
+        "id": "vi:1299-92796b3d",
+        "operator": "vi",
+        "price": 1299,
+        "validityDays": 84,
+        "validityText": "84 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Vi Movies & TV Super",
+          "ZEE5",
+          "Sony LIV",
+          "JioHotstar"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "as",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "hp",
+        "jk",
+        "ka",
+        "kl",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "ne",
+        "od",
+        "pb",
+        "rj",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:33:06.883Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "after": {
+        "id": "vi:4199-9419cd53",
+        "operator": "vi",
+        "price": 4199,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "JioHotstar"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "vi",
+      "circles": [
+        "ap",
+        "br",
+        "dl",
+        "gj",
+        "hr",
+        "ka",
+        "kl",
+        "kol",
+        "mp",
+        "mh",
+        "mum",
+        "pb",
+        "rj",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:33:03.201Z",
+      "previousFetchAt": "2026-12-16T09:40:10.152Z",
+      "after": {
+        "id": "vi:4999-9ba67249",
+        "operator": "vi",
+        "price": 4999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Vi Movies & TV Super",
+          "ZEE5",
+          "Sony LIV",
+          "JioHotstar",
+          "Amazon Prime Lite"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "vi",
+      "circles": [
+        "tn"
+      ],
+      "detectedAt": "2027-01-01T07:32:30.182Z",
+      "previousFetchAt": "2026-12-16T09:40:58.638Z",
+      "before": {
+        "id": "vi:3900-09a94e06",
+        "operator": "vi",
+        "price": 3900,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      },
+      "after": {
+        "id": "vi:3999-ce01be7f",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "vi",
+      "circles": [
+        "dl",
+        "gj",
+        "hr",
+        "kl",
+        "kol",
+        "mh",
+        "mum",
+        "pb",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:32:54.097Z",
+      "previousFetchAt": "2026-12-16T09:40:58.638Z",
+      "before": {
+        "id": "vi:3999-d8b431c4",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": 2,
+        "totalDataGB": 730,
+        "unlimitedData": false,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Amazon Prime Lite",
+          "JioHotstar",
+          "Unlimited data 12 am–12 pm",
+          "Weekend data rollover"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "vi",
+      "circles": [
+        "dl",
+        "gj",
+        "hr",
+        "kl",
+        "kol",
+        "mh",
+        "mum",
+        "pb",
+        "tn",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:32:54.097Z",
+      "previousFetchAt": "2026-12-16T09:40:58.638Z",
+      "before": {
+        "id": "vi:4999-05d4fdcc",
+        "operator": "vi",
+        "price": 4999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": 2,
+        "totalDataGB": 730,
+        "unlimitedData": false,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Vi Movies & TV Super",
+          "ZEE5",
+          "Sony LIV",
+          "JioHotstar",
+          "Amazon Prime Lite",
+          "Unlimited data 12 am–12 pm",
+          "Weekend data rollover"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "changed",
+      "operator": "vi",
+      "circles": [
+        "gj",
+        "hr",
+        "kl",
+        "kol",
+        "mh",
+        "mum",
+        "pb",
+        "upe",
+        "upw",
+        "wb"
+      ],
+      "detectedAt": "2027-01-01T07:32:54.097Z",
+      "previousFetchAt": "2026-12-16T09:41:02.428Z",
+      "before": {
+        "id": "vi:4099-1a740095",
+        "operator": "vi",
+        "price": 4099,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      },
+      "after": {
+        "id": "vi:3999-ce01be7f",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "removed",
+      "operator": "vi",
+      "circles": [
+        "as",
+        "hp",
+        "jk",
+        "ne",
+        "od"
+      ],
+      "detectedAt": "2027-01-01T07:33:06.883Z",
+      "previousFetchAt": "2026-12-16T09:42:33.651Z",
+      "before": {
+        "id": "vi:3999-df1d17b7",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [
+          "Amazon Prime Lite",
+          "JioHotstar"
+        ],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    },
+    {
+      "type": "added",
+      "operator": "vi",
+      "circles": [
+        "as",
+        "hp",
+        "jk",
+        "ne",
+        "od"
+      ],
+      "detectedAt": "2027-01-01T07:33:06.883Z",
+      "previousFetchAt": "2026-12-16T09:42:33.651Z",
+      "after": {
+        "id": "vi:3999-ce01be7f",
+        "operator": "vi",
+        "price": 3999,
+        "validityDays": 365,
+        "validityText": "365 Days",
+        "dataPerDayGB": null,
+        "totalDataGB": null,
+        "unlimitedData": true,
+        "unlimited5G": true,
+        "calls": "Unlimited",
+        "sms": "100 SMS/Day",
+        "benefits": [],
+        "categories": [
+          "Unlimited"
+        ],
+        "kind": "plan",
+        "rechargeUrl": "https://www.myvi.in/prepaid/online-mobile-recharge"
+      }
+    }
+  ]
 }

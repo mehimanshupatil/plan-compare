@@ -1,6 +1,6 @@
 {
   "fetchedAt": {
-    "all": "2026-12-16T09:38:55.341Z"
+    "all": "2027-01-01T07:30:32.963Z"
   },
   "plans": [
     {
@@ -1957,6 +1957,26 @@
       "categories": [
         "Unlimited 5G upgrade",
         "Data Packs"
+      ],
+      "kind": "addon",
+      "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
+    },
+    {
+      "id": "jio:1033795",
+      "operator": "jio",
+      "circles": "all",
+      "price": 53,
+      "validityDays": null,
+      "validityText": "",
+      "dataPerDayGB": null,
+      "totalDataGB": null,
+      "unlimitedData": false,
+      "unlimited5G": false,
+      "calls": null,
+      "sms": null,
+      "benefits": [],
+      "categories": [
+        "Value"
       ],
       "kind": "addon",
       "rechargeUrl": "https://www.jio.com/selfcare/recharge/mobility/"
